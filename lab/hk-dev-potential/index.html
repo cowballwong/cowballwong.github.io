@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en-GB" data-lang="en" data-alt="../../zh/lab/hk-dev-potential/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK Development Potential · 香港發展潛力 · Anzon Wong</title>
+<meta name="description" content="HK Development Potential: click a lot in Hong Kong or draw a site and see the zone, height limit and plot ratio in the statutory plan, the B(P)R First Schedule figures for your site class and height, and your own lease figures side by side; the lowest governs and is labelled. 3D envelope and massing on real terrain, DXF, GeoJSON and a one-page PDF. A free hobby tool by Anzon Wong. Not legal advice; the gazetted plan prevails.">
+<meta name="author" content="Anzon Wong">
+
+<link rel="canonical" href="https://anzonwong.com/lab/hk-dev-potential/">
+<link rel="alternate" hreflang="en-GB" href="https://anzonwong.com/lab/hk-dev-potential/">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://anzonwong.com/zh/lab/hk-dev-potential/">
+<link rel="alternate" hreflang="x-default" href="https://anzonwong.com/lab/hk-dev-potential/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anzon Wong">
+<meta property="og:title" content="HK Development Potential · 香港發展潛力 · Anzon Wong">
+<meta property="og:description" content="HK Development Potential: click a lot in Hong Kong or draw a site and see the zone, height limit and plot ratio in the statutory plan, the B(P)R First Schedule figures for your site class and height, and your own lease figures side by side; the lowest governs and is labelled. 3D envelope and massing on real terrain, DXF, GeoJSON and a one-page PDF. A free hobby tool by Anzon Wong. Not legal advice; the gazetted plan prevails.">
+<meta property="og:url" content="https://anzonwong.com/lab/hk-dev-potential/">
+<meta property="og:image" content="https://anzonwong.com/img/og/hk-dev-potential.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HK Development Potential">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1c1a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23f5f2ec' text-anchor='middle'%3EAW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://anzonwong.com/#website","url":"https://anzonwong.com/","name":"Anzon Wong","inLanguage":["en-GB","zh-Hant-HK"],"publisher":{"@id":"https://anzonwong.com/#person"}},{"@type":"Person","@id":"https://anzonwong.com/#person","name":"Anzon Wong","jobTitle":"Architect","url":"https://anzonwong.com/","email":"mailto:anzon@anzonwong.com","image":"https://anzonwong.com/img/about/portrait-800.webp","knowsLanguage":["en","yue","zh-Hant"],"brand":{"@type":"Brand","name":"AW Design","description":"The practice label Anzon Wong uses for his own design work and tools. Not a registered company."},"sameAs":["https://www.linkedin.com/in/wong-yuen-ho-anzon-8056b7201/","https://www.facebook.com/anzonwong"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anzon Wong","item":"https://anzonwong.com/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://anzonwong.com/lab/"},{"@type":"ListItem","position":3,"name":"HK Development Potential","item":"https://anzonwong.com/lab/hk-dev-potential/"}]},{"@type":"WebPage","@id":"https://anzonwong.com/lab/hk-dev-potential/#page","url":"https://anzonwong.com/lab/hk-dev-potential/","name":"HK Development Potential · 香港發展潛力 · Anzon Wong","description":"HK Development Potential: click a lot in Hong Kong or draw a site and see the zone, height limit and plot ratio in the statutory plan, the B(P)R First Schedule figures for your site class and height, and your own lease figures side by side; the lowest governs and is labelled. 3D envelope and massing on real terrain, DXF, GeoJSON and a one-page PDF. A free hobby tool by Anzon Wong. Not legal advice; the gazetted plan prevails.","inLanguage":"en-GB","isPartOf":{"@id":"https://anzonwong.com/#website"},"primaryImageOfPage":"https://anzonwong.com/img/og/hk-dev-potential.jpg"}]}</script>
+<style>
+/* Anzon Wong home site. Option D: Index (design standard v0.2).
+   RESKIN 2026-11-08: the 8 Nov home's palette and type (ink #06070a, paper #eceef0, greys #a9aeb4/#c8ccd0, lime #c8ff2e
+   only on dark surfaces; Archivo, JetBrains Mono, Noto Sans TC). Content pages read on paper with a dark header and footer.
+   Lab tool pages (<body class="aw-tool">) keep the old tokens below, so their app UIs are unchanged. */
+:root{
+  --paper:#eceef0; --card:#f7f8f9; --ink:#06070a; --ink-2:#2a2f35; --muted:#555c64;
+  --rule:#c3c8cd; --rule-2:#dde0e3; --accent:#3e5500; --accent-ink:#3e5500;
+  --serif:"Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --sans:"Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --k0:#06070a; --k1:#0c0f13; --kp:#eceef0; --kc:#a9aeb4; --kch:#c8ccd0; --kacc:#c8ff2e; --acc:#c8ff2e; --aw-accent:#c8ff2e;
+  --krule:rgba(200,204,208,.18); --kg:clamp(16px,4vw,56px);
+  --kf-en:"Archivo",system-ui,sans-serif; --kf-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --kf-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,48px); --max:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.aw-tool{
+  --paper:#f5f2ec; --card:#fbfaf7; --ink:#1d1c1a; --ink-2:#4a4741; --muted:#6f6a60;
+  --rule:#d9d3c7; --rule-2:#e8e3d9; --accent:#9c4a2f; --accent-ink:#7d3a24;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif TC","Songti TC","Microsoft JhengHei",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* language: EN by default, zh when <html data-lang="zh"> */
+:root:not([data-lang="zh"]) .zh{display:none!important}
+:root[data-lang="zh"] .en{display:none!important}
+:root[data-lang="zh"] body{line-height:1.75;letter-spacing:.02em}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* header (RESKIN 2026-11-08): the home's dark bar. Only --k* tokens, so it looks the same on tool pages */
+.top{position:relative;z-index:30;background:var(--k0);color:var(--kp);border-bottom:1px solid var(--krule)}
+.top .tb{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px;padding:0 var(--kg)}
+.mark{display:flex;gap:.6em;align-items:center;text-decoration:none;color:var(--kp);flex:none}
+.mark:hover{color:var(--kp)}
+.awm{width:34px;height:34px;color:var(--kp);flex:none;display:block}
+.awm .aw-grid{display:none}
+.mark b{font-family:var(--kf-en);font-stretch:125%;font-weight:800;letter-spacing:.02em;font-size:15px;line-height:1}
+.mark i{font-style:normal;font-family:var(--kf-en);font-stretch:75%;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;color:var(--kc);line-height:1}
+.snav{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);margin-left:auto;min-width:0}
+.snav a{text-decoration:none;font-family:var(--kf-en);font-stretch:75%;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--kch);white-space:nowrap;padding:6px 0;line-height:1.2;border-bottom:1px solid transparent;transition:color .2s}
+:root[data-lang="zh"] .snav a{font-family:var(--kf-zh);font-stretch:100%;letter-spacing:.06em;font-size:13px}
+.snav a:hover,.snav a:focus-visible{color:var(--kacc)}
+.snav a[aria-current="page"]{color:var(--kp);border-bottom-color:var(--kacc)}
+.snav a.lang{border:1px solid var(--kacc);color:var(--kacc);padding:4px 9px;border-radius:2px;font-family:var(--kf-en);font-stretch:100%;letter-spacing:.06em;font-size:12px;background:transparent;cursor:pointer}
+:root[data-lang="zh"] .snav a.lang{font-family:var(--kf-en);font-size:12px}
+.snav a.lang:hover,.snav a.lang:focus-visible{background:var(--kacc);color:var(--k0)}
+.top :focus-visible,.foot :focus-visible{outline-color:var(--kacc)}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(36px,5.2vw,68px);line-height:1.05;letter-spacing:-.015em}
+:root[data-lang="zh"] h1{letter-spacing:.02em;line-height:1.15}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.15}
+h3{font-size:21px;line-height:1.2}
+.label{font:12px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding-top:.6em}
+.lede{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--ink-2);max-width:34em;margin:24px 0 0}
+.kind{display:block;font:11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* page head + ruled sections (2fr label / 10fr content) */
+.head{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter);padding:clamp(40px,7vw,96px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter);padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.prose{max-width:38em}
+.prose p{margin:0 0 1em}
+.prose p:last-child{margin-bottom:0}
+.note{color:var(--ink-2)}
+
+/* home intro */
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:clamp(32px,5vw,56px) 0 40px;align-items:end}
+.intro p{font:400 clamp(26px,3vw,42px)/1.18 var(--serif);margin:0;letter-spacing:-.005em}
+:root[data-lang="zh"] .intro p{line-height:1.35;letter-spacing:.02em}
+.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.meta div{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.meta b{display:block;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+/* selected strip */
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:46px}
+.sel a{text-decoration:none;display:block;min-width:0}
+.sel img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--rule-2)}
+.sel span{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13.5px}
+.sel b{font:400 17px var(--serif)}
+.sel i{font:11px var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.sel a:hover b{color:var(--accent)}
+
+/* index controls */
+.ix-wrap{margin:0 0 8px}
+.ctl{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:transparent;padding:5px 10px;border-radius:3px;cursor:pointer;font:12.5px var(--sans);color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.chip sup{font:10px var(--mono);color:var(--muted);margin-left:3px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.on sup{color:var(--rule)}
+.ctl-t{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.count{font:11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:2px 0}
+.search input{border:0;background:transparent;font:15px var(--serif);width:220px;outline:none;color:var(--ink);padding:2px 0}
+.search input::placeholder{color:var(--muted)}
+.search kbd{font:10px var(--mono);border:1px solid var(--rule);padding:1px 5px;border-radius:2px;color:var(--muted)}
+
+/* the index table */
+.ix{width:100%;border-collapse:collapse}
+.ix thead th{font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0;white-space:nowrap}
+.ix thead th button{all:unset;cursor:pointer;display:block;padding:12px 10px 8px 0}
+.ix thead th button:hover{color:var(--ink)}
+.ix thead th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ix thead th.s button::after{content:" \2193";color:var(--accent)}
+.ix thead th.s.r button::after{content:" \2191"}
+.ix tbody tr{border-top:1px solid var(--rule);cursor:pointer}
+.ix tbody tr:last-child{border-bottom:1px solid var(--rule)}
+.ix td{padding:13px 10px 13px 0;vertical-align:baseline}
+.ix td.no{font:11.5px var(--mono);color:var(--muted);width:64px;white-space:nowrap}
+.ix td.ti{font:400 23px/1.2 var(--serif)}
+.ix td.ti a{text-decoration:none}
+.ix .alt{font:400 14px var(--serif);color:var(--muted);margin-left:12px}
+.ix .sub{display:none}
+.ix td.ty,.ix td.pl{font-size:13.5px;color:var(--ink-2)}
+.ix td.ty{max-width:240px}
+.ix td.pl{white-space:nowrap}
+.ix td.yr{font:12.5px var(--mono);color:var(--ink-2);width:60px}
+.ix td.go{width:30px;text-align:right;color:var(--muted)}
+.ix .tag{margin-left:10px;vertical-align:middle}
+.ix tbody:hover tr td,.ix tbody:hover tr .alt{color:var(--muted)}
+.ix tbody tr:hover td,.ix tbody tr.kb td{color:var(--ink)!important}
+.ix tbody tr:hover td.go,.ix tbody tr.kb td.go,.ix tbody tr:hover td.ti a{color:var(--accent)!important}
+.ix tbody tr.kb{background:var(--card)}
+.ix .sum{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:8px 0 0;max-width:42em}
+.ix .disc{font:13px/1.5 var(--sans);font-style:italic;color:var(--muted);margin:6px 0 0;max-width:42em}
+:root[data-lang="zh"] .ix .disc{font-style:normal}
+.ix tbody:hover tr .sum,.ix tbody:hover tr .disc{color:var(--muted)}
+.ix tbody tr:hover .sum{color:var(--ink-2)!important}
+.xp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;margin:12px 0 4px;font:14px/1.5 var(--sans);cursor:default}
+.xp[hidden]{display:none}
+.xp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--rule-2)}
+.xp p{margin:0 0 8px;color:var(--ink-2)}
+.xp .xd{font-size:13px;color:var(--muted)}
+.xp a.open{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.xp.noimg{grid-template-columns:1fr}
+.empty{padding:30px 0;color:var(--muted);font:400 18px var(--serif)}
+
+/* Work / Lab card grid (.gx): 3 / 2 / 1 columns, 4:3 thumbnail, calm hover */
+.gx{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+.gc{min-width:0}
+.gc[hidden]{display:none}
+.gc-a{display:block;text-decoration:none;color:inherit}
+.gc-im{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:var(--rule-2);transition:transform .2s ease,border-color .2s ease}
+.gc-im img{width:100%;height:100%;object-fit:cover}
+.gc-im.noimg{display:flex;align-items:flex-end;padding:14px;font:12px var(--mono);color:var(--muted)}
+.gc-no{display:inline-block;font:11px var(--mono);letter-spacing:.06em;color:var(--muted);margin:14px 0 4px}
+.gc .tag{margin-left:10px;vertical-align:1px}
+.gc-ti{font:400 23px/1.2 var(--serif);margin:0}
+.gc-ti .alt{display:block;font:400 14px/1.4 var(--serif);color:var(--muted);margin-top:3px}
+.gc .sum{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:8px 0 0}
+.gc-meta{font:11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+:root[data-lang="zh"] .gc-meta{letter-spacing:.1em}
+.gc .disc{font:13px/1.5 var(--sans);font-style:italic;color:var(--muted);margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule-2)}
+:root[data-lang="zh"] .gc .disc{font-style:normal}
+a.gc-a:hover .gc-im{transform:translateY(-2px);border-color:var(--ink)}
+a.gc-a:hover .gc-ti .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--accent-ink)}
+a.gc-a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+@media (max-width:960px){.gx{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}}
+@media (max-width:600px){.gx{grid-template-columns:1fr;gap:36px}.gc-ti{font-size:21px}}
+
+/* preview that follows the cursor */
+.pv{position:fixed;z-index:20;left:0;top:0;width:360px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.pv.on{opacity:1;transform:none}
+.pv img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;box-shadow:0 20px 40px -20px rgba(29,28,26,.5);background:#fff}
+.pv .cap{display:inline-block;margin-top:6px;background:var(--ink);color:var(--paper);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px}
+.pv .pd{margin:6px 0 0;background:var(--paper);border:1px solid var(--rule);padding:6px 8px;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.pv .pd:empty{display:none}
+
+/* tags */
+.tag{display:inline-block;font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 7px;border-radius:2px;color:var(--ink-2);white-space:nowrap}
+.tag.soon{border-color:var(--accent);color:var(--accent)}
+.tag.tbc{background:#fff3cd;border-color:#d8b44a;color:#6b5210}
+
+/* courses */
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule);background:var(--card)}
+.tracks > div{padding:24px 26px}
+.tracks > div + div{border-left:1px solid var(--rule)}
+.tracks h3{margin:6px 0 10px}
+.tracks p{margin:0;color:var(--ink-2)}
+.lessons{list-style:none;margin:0;padding:0;counter-reset:l}
+.lessons li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:16px 0;border-top:1px solid var(--rule)}
+.lessons li:last-child{border-bottom:1px solid var(--rule)}
+.lessons li::before{counter-increment:l;content:"L" counter(l,decimal-leading-zero);font:12px var(--mono);color:var(--muted);padding-top:6px}
+.lessons b{font-family:var(--serif);font-weight:400;font-size:21px;display:block}
+.lessons span{color:var(--ink-2);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:3px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-2{background:transparent;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,44px)}
+.facts div{padding:10px 16px 10px 0;font-size:15px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.facts b{display:block;font:10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-bottom:2px}
+/* call block: ruled like the index controls, no dark band */
+.band{border-top:3px solid var(--ink);padding:clamp(32px,5vw,56px) 0;margin-top:clamp(28px,4vw,48px)}
+.band .grid{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter)}
+.band p{color:var(--ink-2);max-width:34em}
+
+/* contact */
+.mail{font-family:var(--serif);font-size:clamp(24px,4.4vw,52px);line-height:1.1;text-decoration:none;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.mail:hover{border-color:var(--accent)}
+
+/* footer (RESKIN 2026-11-08): dark, mono line as on the home; --k* tokens only */
+.foot{margin-top:clamp(40px,6vw,64px);background:var(--k0);color:var(--kc);border-top:1px solid var(--krule)}
+.foot .wrap{max-width:none;padding:26px var(--kg) 34px}
+.foot .fr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding-bottom:16px;border-bottom:1px solid var(--krule)}
+.fmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--kch)}
+.fmark b{font-family:var(--kf-en);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.02em}
+.awm-f{width:28px;height:28px;color:var(--kch)}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.fnav a{font-family:var(--kf-en);font-stretch:75%;font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--kch);text-decoration:none}
+:root[data-lang="zh"] .fnav a{font-family:var(--kf-zh);font-stretch:100%;font-size:12.5px;letter-spacing:.06em}
+.foot p{margin:14px 0 0;max-width:none;font:10.5px/1.7 var(--kf-mono);color:var(--kc)}
+:root[data-lang="zh"] .foot p{font-family:var(--kf-zh);font-size:11.5px}
+.foot a{color:var(--kp)}
+.foot a:hover,.fmark:hover,.fnav a:hover{color:var(--kacc)}
+
+/* 2026-10-18 revamp: language link, AI-render tag, selected work, one-line footer */
+.gc-im,.fw-im{position:relative}
+.ai-tag{position:absolute;left:8px;bottom:8px;font:10px/1 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:rgba(251,250,247,.92);color:var(--ink-2);padding:4px 6px;border-radius:2px}
+.fw{padding:clamp(28px,4vw,44px) 0 clamp(8px,2vw,16px)}
+.fw-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.fw-list a{display:block;text-decoration:none;color:var(--ink)}
+.fw-im{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:var(--rule-2)}
+.fw-list li:first-child .fw-im{aspect-ratio:4/3}
+.fw-im img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.fw-list a:hover img{transform:scale(1.02)}
+.fw-no{display:block;font:11px var(--mono);color:var(--muted);margin-top:12px}
+.fw-ti{display:block;font:400 clamp(20px,2vw,26px)/1.2 var(--serif);margin-top:4px}
+.fw-sum{display:block;font:14.5px/1.55 var(--sans);color:var(--ink-2);margin-top:6px}
+.fw-meta{display:block;font:11px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.nf-links{margin-top:22px;font:15px/1.8 var(--sans)}
+@media (max-width:860px){.fw-list{grid-template-columns:1fr}}
+
+/* phone */
+@media (max-width:860px){
+  .head,.sec,.band .grid{grid-template-columns:1fr}
+  .label{margin-bottom:12px}
+  .intro{grid-template-columns:1fr;gap:24px;padding:28px 0 28px}
+  .sel{gap:8px;margin-bottom:30px}
+  .sel b{font-size:13px}.sel i{display:none}
+  .search{margin-left:0;width:100%}.search input{width:100%}.search kbd{display:none}
+  .ix td.ty,.ix td.pl,.ix td.go,.ix th.ty,.ix th.pl,.ix th.go{display:none}
+  .ix td{padding:11px 8px 11px 0}
+  .ix td.no{width:44px;font-size:10.5px}
+  .ix td.ti{font-size:19px}
+  .ix .alt{display:block;margin:2px 0 0;font-size:13px}
+  .ix .sub{display:block;font:12px/1.4 var(--sans);color:var(--muted);margin-top:3px}
+  .ix td.yr{width:auto;text-align:right}
+  .ix th.yr button{text-align:right;padding-right:0}
+  .ix .tag{margin:4px 0 0}
+  .pv{display:none}
+  .tracks{grid-template-columns:1fr}
+  .tracks > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .xp{grid-template-columns:96px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* RESKIN 2026-11-08: phone header as on the home (mark only, nav scrolls sideways) */
+@media (max-width:760px){
+  .top .tb{height:56px;padding:0 16px;gap:12px}
+  .mark b,.mark i{display:none}
+  .snav{flex:1;justify-content:flex-end;gap:11px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .snav::-webkit-scrollbar{display:none}
+  .snav a{font-size:11px;letter-spacing:.06em}
+  :root[data-lang="zh"] .snav a{font-size:12.5px;letter-spacing:.02em}
+  .snav a.lang{padding:3px 7px}
+  .foot .wrap{padding:22px 16px 30px}
+}
+@media (min-width:761px) and (max-width:1100px){.mark i{display:none}}
+
+/* RESKIN 2026-11-08: content pages only (tool pages keep their own look) */
+.aw-page h1,.aw-page h2{font-weight:700;letter-spacing:-.02em}
+.aw-page h3{font-weight:600}
+.aw-page ::selection{background:var(--acc);color:var(--ink)}
+.aw-page .btn{border-radius:2px}
+.aw-page .btn:hover{background:var(--acc);border-color:var(--ink);color:var(--ink)}
+
+/* Lab tool: HK Development Potential. Tokens from styles.css (body.aw-tool) only; layout follows hk-site-analysis.css. */
+.sl-list,.sl-credits{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:46em}
+.sl-list li,.sl-credits li{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.sl-list b,.sl-credits b{font:11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.sl-credits li{font-size:15px;padding:9px 0}
+.sl-disc{font-style:italic;color:var(--ink-2)}
+:root[data-lang="zh"] .sl-disc{font-style:normal}
+.hdp-p{max-width:46em;color:var(--ink-2);margin:0}
+.hdp-disc{max-width:46em;margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--card);color:var(--ink-2);font-size:15px}
+
+.hdp{padding:clamp(24px,4vw,44px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.hdp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.hdp-col{min-width:0;display:flex;flex-direction:column;position:relative;gap:8px}
+.hdp-search{display:flex;gap:6px;min-width:0}
+.hdp-search input{flex:1;min-width:0;font:14px var(--sans);padding:9px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--card);color:var(--ink)}
+.hdp-search button,.hdp-tbtn{font:12px var(--mono);letter-spacing:.06em;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:3px;padding:8px 11px;cursor:pointer}
+.hdp-search button:hover,.hdp-tbtn:hover{color:var(--accent)}
+.hdp-tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hdp-tbtn:disabled{opacity:.4;cursor:default}
+.hdp-search button:focus-visible,.hdp-tbtn:focus-visible,.hdp-link:focus-visible,.hdp-field :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hdp-sugg{position:absolute;z-index:600;top:44px;left:0;right:0;list-style:none;margin:0;padding:4px 0;background:var(--paper);border:1px solid var(--ink);border-radius:3px;max-height:300px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hdp-sugg li{padding:8px 12px;cursor:pointer;font-size:14px}
+.hdp-sugg li:hover,.hdp-sugg li:focus{background:var(--rule-2)}
+.hdp-sugg small{display:block;color:var(--muted);font-size:12px}
+.hdp-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hdp-chk{font-size:13px;color:var(--ink-2);margin-left:auto;display:flex;gap:6px;align-items:center}
+.hdp-map{height:clamp(340px,58vh,620px);border:1px solid var(--rule);border-radius:3px;background:var(--rule-2)}
+.hdp-small{font-size:13px;color:var(--muted);margin:0}
+.hdp-link{font:inherit;color:var(--accent-ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.hdp-3d{margin-top:4px}
+.hdp-3dc{height:clamp(300px,50vh,520px);border:1px solid var(--rule);border-radius:3px;overflow:hidden;touch-action:none}
+.hdp-3dc canvas{display:block;width:100%!important;height:100%!important}
+
+.hdp-panel{gap:12px}
+.hdp-status{margin:0;padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--card);font-size:14px;color:var(--ink-2)}
+.hdp-status.ok{border-color:#7a8f5c}
+.hdp-status.warn{border-color:#c8962e}
+.hdp-status.err{border-color:var(--accent);color:var(--accent-ink)}
+body.hdp-busy .hdp-status{background:repeating-linear-gradient(-45deg,var(--card) 0 10px,var(--rule-2) 10px 20px)}
+@media (prefers-reduced-motion:no-preference){body.hdp-busy .hdp-status{background-size:28px 28px;animation:hdp-busy 1s linear infinite}}
+@keyframes hdp-busy{to{background-position:28px 0}}
+.hdp-block{border-top:1px solid var(--ink);padding-top:10px}
+.hdp-block h2{font:11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 8px}
+.hdp-block h2 small{text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink)}
+.locked{opacity:.45;pointer-events:none}
+.hdp [hidden]{display:none!important}
+.hdp-ind{color:var(--muted);font-size:12.5px}
+.hdp-card dl{margin:0;display:grid;gap:0}
+.hdp-card dl>div{display:grid;grid-template-columns:minmax(96px,1fr) 2.4fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule-2)}
+.hdp-card dt{font-size:13px;color:var(--muted)}
+.hdp-card dd{margin:0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.hdp-card small{color:var(--muted)}
+.hdp-card a{color:var(--accent-ink)}
+.hdp-warn{margin:8px 0 0;padding:8px 10px 8px 26px;background:#fbf3e4;border:1px solid #e3c88f;border-radius:3px;font-size:13px;color:var(--ink)}
+.hdp-warn li+li{margin-top:4px}
+.hdp-streets table,.hdp-ctl table{width:100%;border-collapse:collapse;font-size:13px}
+.hdp-streets th,.hdp-streets td,.hdp-ctl th,.hdp-ctl td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.hdp-streets th,.hdp-ctl thead th{font-weight:400;color:var(--muted)}
+.hdp-streets tr.bad td{color:var(--accent-ink)}
+.hdp-flags{margin:6px 0 8px;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+.hdp-flags li+li{margin-top:3px}
+.hdp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.hdp-field{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-2);margin:0 0 8px;min-width:0}
+.hdp-field input,.hdp-field select{font:14px var(--sans);padding:7px 8px;border:1px solid var(--rule);border-radius:3px;background:var(--card);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.hdp-field input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent)}
+.hdp-field output{font:13px var(--mono);color:var(--ink)}
+.hdp-ctl{overflow-x:auto}
+.hdp-ctl th[scope=row]{font-weight:400;color:var(--ink);min-width:9em}
+.hdp-ctl .n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.hdp-ctl tr.gov th,.hdp-ctl tr.gov td{background:#f6e7df}
+.hdp-ctl tr.gov th b{display:inline-block;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:1px 5px;border-radius:2px;margin-left:4px}
+.hdp-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.hdp-kpi div{border:1px solid var(--rule);border-radius:3px;padding:8px;background:var(--card);min-width:0}
+.hdp-kpi b{display:block;font:600 clamp(17px,2.1vw,22px)/1.2 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.hdp-kpi span{font-size:12px;color:var(--muted)}
+.hdp-gov{font-size:13.5px;color:var(--ink-2);margin:4px 0}
+.hdp-none{padding:10px;border:1px dashed var(--accent);border-radius:3px;color:var(--accent-ink);font-size:14px}
+.hdp-w{color:var(--accent-ink)}
+.hdp-exports{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+@media (max-width:860px){
+  .hdp-grid{grid-template-columns:minmax(0,1fr)}
+  .hdp-map{height:min(62vh,440px)}
+  .hdp-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sl-list li,.sl-credits li{grid-template-columns:1fr}
+  .hdp-chk{margin-left:0}
+}
+/* QA r2 m4 (29 Nov): options show one language (hdp.js relabel); keep text clear of the arrow; selects take a full row on phones */
+.hdp-field select{padding-right:26px;text-overflow:ellipsis}
+@media (max-width:520px){.hdp-row .hdp-field:has(select){grid-column:1/-1}}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+// Language (since 2026-10-18): one URL per language, English at /<page>/ and Chinese at /zh/<page>/.
+// The 中文 / EN button is a plain link. Old ?lang=zh|en links are sent to the matching page.
+(function(){
+  var root = document.documentElement, cur = root.getAttribute('data-lang'), alt = root.getAttribute('data-alt');
+  var q = (location.search.match(/[?&]lang=(zh|en)\b/) || [])[1];
+  if(q && q !== cur && alt){ try{ location.replace(new URL(alt, location.href).href + location.hash); return; }catch(e){} }
+  try{ localStorage.setItem('aw-lang', cur); }catch(e){}
+})();
+
+</script>
+</head>
+<body class="aw-tool">
+<header class="top">
+  <div class="tb">
+    <a class="mark" href="../../" aria-label="AW Design"><svg class="awm" xmlns="http://www.w3.org/2000/svg" focusable="false" viewBox="190 160 644 640" aria-hidden="true"> <g class="aw-grid" stroke="currentColor" stroke-opacity=".12" stroke-width="2" fill="none"> <path d="M212 200V824M352 160V864M512 140V884M667 160V864M812 200V824"/> <path d="M200 212H824M160 362H864M140 512H884M160 662H864M200 812H824"/> </g> <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="square"> <path d="M222 720 L352 300 L482 720" stroke-width="32"/> <path d="M274 560 H430" stroke-width="20"/> <path d="M532 300 L592 720 L667 450 L742 720 L802 300" stroke-width="32"/> </g> <path d="M200 744 H824" stroke="currentColor" stroke-width="10"/> <g stroke="currentColor" stroke-opacity=".4" stroke-width="3"><path d="M230 756l-18 18M270 756l-18 18M310 756l-18 18M350 756l-18 18M390 756l-18 18M430 756l-18 18M470 756l-18 18M510 756l-18 18M550 756l-18 18M590 756l-18 18M630 756l-18 18M670 756l-18 18M710 756l-18 18M750 756l-18 18M790 756l-18 18"/></g> <circle cx="667" cy="450" r="24" style="fill:var(--aw-accent,#E3342B)"/><circle cx="667" cy="450" r="42" fill="none" style="stroke:var(--aw-accent,#E3342B)" stroke-opacity=".45" stroke-width="4"/> </svg><b>AW DESIGN</b><i>AI × Architecture practice</i></a>
+    <nav class="snav" aria-label="Main"><a href="../../#services"><span class="en">Services</span></a><a href="../../work/"><span class="en">Work</span></a><a href="../../courses/"><span class="en">Courses</span></a><a href="../../journal/"><span class="en">Journal</span></a><a href="../../lab/" aria-current="page"><span class="en">Lab</span></a><a href="../../contact/"><span class="en">Contact</span></a><a class="lang" id="langBtn" href="../../zh/lab/hk-dev-potential/" hreflang="zh-Hant-HK" lang="zh-Hant" data-to="zh">中文</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<header class="head">
+  <div class="label"><a href="../../lab/" style="text-decoration:none">02 / <span class="en">Lab</span></a></div>
+  <div>
+    <span class="kind"><span class="en">Development potential sketch · Hong Kong · Hobby project</span></span>
+    <h1><span class="en">HK Development Potential</span></h1>
+    <p class="lede en">Click a lot in Hong Kong, or draw a site, and see the controls that set how much you could build there: the zone and height limit from the statutory plan, the plot ratio in the plan's Notes, the plot ratio and site coverage in the Building (Planning) Regulations for your site class and building height, and any lease figures you type in. The lowest governs, and the tool says which one. It then sketches the envelope and a simple podium and tower in 3D on the real terrain and neighbours, and exports DXF, GeoJSON and a one-page PDF.</p>
+    
+    <div class="facts">
+      <div><b><span class="en">Site</span></b><span class="en">Click a lot, search an address, or draw a boundary</span></div>
+      <div><b><span class="en">Controls</span></b><span class="en">Plan, Notes, B(P)R First Schedule, lease (yours)</span></div>
+      <div><b><span class="en">Output</span></b><span class="en">3D massing · DXF (HK1980) · GeoJSON · one-page PDF</span></div>
+      <div><b><span class="en">Cost</span></b><span class="en">Free, no sign-in, runs in your browser</span></div>
+    </div>
+    <p class="hdp-disc en"><b>Not legal advice, and not a substitute for an Authorized Person.</b> An indicative sketch from public data: the gazetted plan and its Notes prevail, the lease can be stricter than both, and only the Building Authority and the Town Planning Board decide.</p>
+    
+  </div>
+</header>
+
+<section class="hdp" id="tool" aria-label="HK Development Potential tool">
+  <div class="hdp-grid">
+    <div class="hdp-col">
+      <form id="hdpSearch" class="hdp-search" autocomplete="off">
+        <label class="vh" for="hdpQ"><span class="en">Search an address or building</span></label>
+        <input id="hdpQ" type="search" placeholder="Address or building · 地址或大廈">
+        <button type="submit"><span class="en">Search</span></button>
+      </form>
+      <ul id="hdpSugg" class="hdp-sugg" hidden></ul>
+      <div class="hdp-tools">
+        <button type="button" class="hdp-tbtn" data-mode="lot" aria-pressed="true"><span class="en">Click a lot</span></button>
+        <button type="button" class="hdp-tbtn" data-mode="draw" aria-pressed="false"><span class="en">Draw a site</span></button>
+        <span id="hdpDrawTools" hidden>
+          <button type="button" class="hdp-tbtn" id="hdpUndo"><span class="en">Undo point</span></button>
+          <button type="button" class="hdp-tbtn" id="hdpFinish" disabled><span class="en">Finish</span></button>
+          <span id="hdpSiteArea" class="hdp-small"></span>
+        </span>
+        <label class="hdp-chk"><input type="checkbox" id="hdpZoning" checked> <span class="en">Zoning overlay</span></label>
+      </div>
+      <div id="hdpMap" class="hdp-map"></div>
+      <p id="hdpHint" class="hdp-small"></p>
+      <p class="hdp-small"><span class="en">Try a public example:</span>
+        <button type="button" class="hdp-link" data-demo="834642.0,820189.2"><span class="en">Mong Kok, R(A)</span></button> ·
+        <button type="button" class="hdp-link" data-demo="835641.5,819698.0"><span class="en">Mong Kok, OU (Mixed Use)</span></button> ·
+        <button type="button" class="hdp-link" data-demo="836637.4,815435.7"><span class="en">Wan Chai, OU</span></button> ·
+        <button type="button" class="hdp-link" data-demo="834230.7,815743.0"><span class="en">Central, C</span></button></p>
+      <div id="hdp3d" class="hdp-3d" hidden><div id="hdp3dCanvas" class="hdp-3dc"></div>
+        <p class="hdp-small"><span class="en">Blue: the envelope from the estimated ground to the height limit. Brown: podium. Orange: tower. Grey: existing neighbours (the site itself is shown cleared).</span></p></div>
+    </div>
+
+    <div class="hdp-col hdp-panel">
+      <p id="hdpStatus" class="hdp-status" role="status" aria-live="polite"><span class="en">Click a lot on the map to start.</span></p>
+
+      <div class="hdp-block">
+        <h2><span class="en">The lot</span></h2>
+        <div id="hdpCard" class="hdp-card"><p class="hdp-small"><span class="en">Nothing picked yet.</span></p></div>
+        <ul id="hdpWarn" class="hdp-warn" hidden></ul>
+      </div>
+
+      <div id="hdpInputs" class="needs-site locked">
+        <div class="hdp-block">
+          <h2><span class="en">Site class</span> <small id="hdpClassEst" class="hdp-small"></small></h2>
+          <div id="hdpStreets" class="hdp-streets"></div>
+          <ul id="hdpFlags" class="hdp-flags"></ul>
+          <label class="hdp-field"><span class="en">Site class you confirm (B(P)R reg 18A)</span>
+            <select id="hdpCls">
+              <option value="A">A: one street, or not a corner site · 甲類：臨一條街或非角位</option>
+              <option value="B">B: corner, two streets · 乙類：角位臨兩條街</option>
+              <option value="C">C: corner, three streets · 丙類：角位臨三條街</option>
+              <option value="none">None of these (no street of 4.5 m) · 非甲乙丙類</option>
+            </select></label>
+        </div>
+
+        <div class="hdp-block">
+          <h2><span class="en">The building</span></h2>
+          <div class="hdp-row">
+            <label class="hdp-field"><span class="en">Use</span>
+              <select id="hdpUse"><option value="dom">Domestic · 住用</option><option value="nondom">Non-domestic · 非住用</option><option value="comp">Composite (reg 21(2)) · 綜合用途</option></select></label>
+            <label class="hdp-field"><span class="en">Building height from mean street level (m)</span><input id="hdpH" type="number" min="3" max="400" step="1" inputmode="decimal"></label>
+            <label class="hdp-field"><span class="en">Ground, mean street level (mPD)</span><input id="hdpGround" type="number" step="0.1" inputmode="decimal"></label>
+          </div>
+          <div class="hdp-row">
+            <label class="hdp-field hdp-comp" hidden><span class="en">Non-domestic PR in it</span><input id="hdpNdPR" type="number" min="0" max="15" step="0.1" inputmode="decimal"></label>
+            <label class="hdp-field hdp-pod" hidden><span class="en">Podium up to (m)</span><input id="hdpPodH" type="number" min="0" max="15" step="0.5" inputmode="decimal"></label>
+            <label class="hdp-field hdp-pod" hidden><span class="en">Podium floor height (m)</span><input id="hdpFfPod" type="number" min="2.5" max="8" step="0.05" inputmode="decimal"></label>
+            <label class="hdp-field"><span class="en">Tower floor height (m)</span><input id="hdpFfTower" type="number" min="2.5" max="6" step="0.05" inputmode="decimal"></label>
+          </div>
+          <label class="hdp-field"><span class="en">Area dedicated for public passage (m², reg 22, optional; not automatic: needs Government consent and a set-back to at least 5.5 m, or 3.3 m if the Building Authority agrees)</span><input id="hdpDed" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></label>
+          <label class="hdp-field"><span class="en">Assumed disregarded GFA (green and amenity features), </span><output id="hdpConcOut">0%</output>
+            <input id="hdpConc" type="range" min="0" max="20" step="1" value="0"></label>
+          <p class="hdp-small"><span class="en">Default 0: nothing is guaranteed. APP-151 caps most of these features at 10% of the GFA, separately for domestic and non-domestic parts, with prerequisites. Car parks, plant rooms and refuse rooms follow their own rules. Any extra floor area makes the building taller under a fixed height limit. A fuller concessions panel is planned.</span></p>
+        </div>
+
+        <div class="hdp-block">
+          <h2><span class="en">Lease (optional, your figures)</span></h2>
+          <p class="hdp-small"><span class="en">The lease is not public machine-readable data, so the tool always treats it as unknown. If you have the lease terms, type them in: they are a separate control and are never merged with the plan.</span></p>
+          <div class="hdp-row">
+            <label class="hdp-field"><span class="en">Max PR</span><input id="hdpLease_pr" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            <label class="hdp-field"><span class="en">Max GFA (m²)</span><input id="hdpLease_gfa" type="number" min="0" step="1" inputmode="decimal"></label>
+            <label class="hdp-field"><span class="en">Max SC (%)</span><input id="hdpLease_sc" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
+            <label class="hdp-field"><span class="en">Height (mPD)</span><input id="hdpLease_mpd" type="number" step="0.1" inputmode="decimal"></label>
+          </div>
+        </div>
+
+        <div class="hdp-block hdp-result">
+          <h2><span class="en">Result</span></h2>
+          <div id="hdpCtl" class="hdp-ctl"></div>
+          <div id="hdpBig"></div>
+          <div id="hdpMassNote" class="hdp-small"></div>
+          <div class="hdp-exports">
+            <button type="button" class="hdp-tbtn hdp-exp" id="hdpBtn3d"><span class="en">Show 3D</span></button>
+            <button type="button" class="hdp-tbtn hdp-exp" data-export="dxf">DXF</button>
+            <button type="button" class="hdp-tbtn hdp-exp" data-export="geojson">GeoJSON</button>
+            <button type="button" class="hdp-tbtn hdp-exp" data-export="pdf">PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">How it works</span></div>
+  <div>
+    <ul class="sl-list">
+      <li><b><span class="en">The lot</span></b><span class="en">The lot boundary and number come from the Town Planning Board's lot layer; the zone, plan number, gazette date and height control from its statutory plan services, read live. A site that spans two zones is flagged, and each zone's part is controlled separately.</span></li>
+      <li><b><span class="en">Site class</span></b><span class="en">Estimated from the Lands Department's road centrelines: a street's width is read as the gap between the lots on either side, and the frontage as the length of your boundary facing it. Streets under 4.5 m, lanes and paths, and corner sites under 40% or 60% frontage are flagged. You confirm the class; whether a street is a "specified street" depends on facts no map holds.</span></li>
+      <li><b><span class="en">B(P)R</span></b><span class="en">Plot ratio and site coverage from the First Schedule of Cap. 123F for your site class and building height (all 144 figures read twice from the e-Legislation verified copy). Composite buildings follow reg 21(2); a non-domestic podium may cover the whole site up to 15 m (reg 20(3)); land dedicated for public passage adds the lesser of 20% and five times the dedicated area over the site area (reg 22).</span></li>
+      <li><b><span class="en">OZP Notes</span></b><span class="en">Plot ratio is not a data field: it is written in each plan's Notes. For twelve urban plans the tool carries a table read from the Notes twice, by two different methods; only figures where both readings agree are used, the rest say "check the Notes". If the plan in force is newer than the table, the tool marks it stale and does not compute. A building height written in the Notes (in storeys or mPD) is used as well as the plan's, the lower one applying; where the Notes height changes by sub-area or location, the tool says so and does not compute.</span></li>
+      <li><b><span class="en">Massing</span></b><span class="en">The governing GFA is stacked as a podium (non-domestic and composite) and a tower whose floor plate is the site coverage, from the estimated mean street level. If it does not fit under the height limit, the tool says so.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Plans covered</span></div>
+  <div>
+    <p class="hdp-p"><span class="en">Pilot, 25 November 2026: Tsim Sha Tsui S/K1/30, Yau Ma Tei S/K2/26, Mong Kok S/K3/38, Cheung Sha Wan S/K5/41, Hung Hom S/K9/30, Ma Tau Kok S/K10/32, Sai Ying Pun and Sheung Wan S/H3/34, Central District S/H4/17, Wan Chai S/H5/33, Causeway Bay S/H6/17, North Point S/H8/28 and Mid-Levels West S/H11/15 (Central S/H4/17 is a draft plan exhibited under section 5). Of the 359 zone labels on these plans, the tool gives a result for 113: 57 with a plot ratio from the Notes, and 56 where the Notes set no plot ratio, so the B(P)R alone applies. The other 246 say "check the Notes" and compute nothing: for 68 the two readings of the Notes differ; 55 have a floor area cap, not a plot ratio; 121 are open space, G/IC, green belt, comprehensive development areas or other land not mainly for building, or are tags that are not zones; 2 have figures that change by sub-area or location inside the zone. The 68 include main residential zones: Hung Hom R(A), North Point R(B) and R(C), Tsim Sha Tsui R(B), most R(C) zones in Cheung Sha Wan and all CDA zones in Ma Tau Kok. "Verified" here means that two independent readings of the Notes, made by different methods, agree. It does not mean a person has checked every label. Anywhere else, the tool still reads the lot, zone and height control and gives the B(P)R figures, but does not compute a governing result.</span></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Limits</span></div>
+  <div>
+    <ul class="sl-list">
+      <li><b><span class="en">Lease</span></b><span class="en">Always unknown. Leases often limit GFA, height, use and design, and can be stricter than the plan. Check the lease.</span></li>
+      <li><b><span class="en">The Notes</span></b><span class="en">Only the main development-intensity figures are carried. Existing-building allowances, minor relaxation, bonus clauses (the OZP figure is not raised for dedication here), set-backs and non-building areas in the Notes, sub-area tables, zone-wide GFA caps and planning permission are not computed: read the paragraph cited.</span></li>
+      <li><b><span class="en">Estimates</span></b><span class="en">Street widths, frontage, the site class and the mean street level are estimates from map data. The site area is the lot polygon, not a survey, and leaves nothing out for streets or service lanes inside it.</span></li>
+      <li><b><span class="en">Not covered</span></b><span class="en">Building height measured to the roof as the Regulations define it, open space (reg 25), lighting and ventilation, fire safety, the Sustainable Building Design Guidelines, and the GFA concessions in detail (planned).</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Sources and credits</span></div>
+  <div>
+    <ul class="sl-credits">
+      <li><b><span class="en">Planning</span></b><span class="en">Town Planning Board, HKSAR: statutory plan layers, lot layer, amendment and rezoning request layers, and plan bundles with the Notes, from the Statutory Planning Portal (www.ozp.tpb.gov.hk). The Board owns the intellectual property rights in the Data. The original gazetted plans, Notes and Explanatory Statements prevail.</span></li>
+      <li><b><span class="en">Map data</span></b><span class="en">Lands Department, HKSAR: Road Centreline, Building and the 5 m Digital Terrain Model, via CSDI Portal and DATA.GOV.HK under the DATA.GOV.HK Terms and Conditions; base map © Lands Department. Intellectual property rights in the data belong to the Government of the HKSAR. Address search: map.gov.hk and the Address Lookup Service.</span></li>
+      <li><b><span class="en">Law</span></b><span class="en">Building (Planning) Regulations (Cap. 123F), verified copy on e-Legislation (chapter updated 17 September 2026). Buildings Department practice notes APP-124 (streets for site classification) and APP-151 (GFA concessions), for the flags only.</span></li>
+      <li class="sl-disc"><b><span class="en">Disclaimer</span></b><span class="en">A free hobby tool by Anzon Wong, not affiliated with the Government or the Town Planning Board. Not legal advice and not a substitute for an Authorized Person. Indicative only, provided as is; check every figure against the gazetted plan, the Notes and the lease.</span></li>
+    </ul>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.12.1/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="../../../lab/hk-dev-potential/hdp.js"></script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fr"><a class="fmark" href="../../" aria-label="AW Design"><svg class="awm awm-f" xmlns="http://www.w3.org/2000/svg" focusable="false" viewBox="190 160 644 640" aria-hidden="true"> <g class="aw-grid" stroke="currentColor" stroke-opacity=".12" stroke-width="2" fill="none"> <path d="M212 200V824M352 160V864M512 140V884M667 160V864M812 200V824"/> <path d="M200 212H824M160 362H864M140 512H884M160 662H864M200 812H824"/> </g> <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="square"> <path d="M222 720 L352 300 L482 720" stroke-width="32"/> <path d="M274 560 H430" stroke-width="20"/> <path d="M532 300 L592 720 L667 450 L742 720 L802 300" stroke-width="32"/> </g> <path d="M200 744 H824" stroke="currentColor" stroke-width="10"/> <g stroke="currentColor" stroke-opacity=".4" stroke-width="3"><path d="M230 756l-18 18M270 756l-18 18M310 756l-18 18M350 756l-18 18M390 756l-18 18M430 756l-18 18M470 756l-18 18M510 756l-18 18M550 756l-18 18M590 756l-18 18M630 756l-18 18M670 756l-18 18M710 756l-18 18M750 756l-18 18M790 756l-18 18"/></g> <circle cx="667" cy="450" r="24" style="fill:var(--aw-accent,#E3342B)"/><circle cx="667" cy="450" r="42" fill="none" style="stroke:var(--aw-accent,#E3342B)" stroke-opacity=".45" stroke-width="4"/> </svg><b>AW DESIGN</b></a><nav class="fnav" aria-label="Footer"><a href="../../work/"><span class="en">Work</span></a><a href="../../lab/"><span class="en">Lab</span></a><a href="../../courses/"><span class="en">Courses</span></a><a href="../../journal/"><span class="en">Journal</span></a><a href="../../about/"><span class="en">About</span></a><a href="../../contact/"><span class="en">Contact</span></a></nav></div>
+    <p><span class="en">© 2026 Anzon Wong · AW Design is my practice label, not a registered company · Lab tools are hobby projects, not professional advice</span> · <a href="mailto:anzon@anzonwong.com">anzon@anzonwong.com</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dad2ccbec8bd477e808500f82f77a580"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
