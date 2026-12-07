@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>🎅 Secret Santa 抽籤</title>
+<title>🎅 Secret Santa</title>
 <style>
   :root { --red:#e63946; --green:#2a9d8f; --gold:#ffd166; --cream:#fff8ec; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -102,42 +102,42 @@
 
 <main id="main">
   <h1>🎁 Secret Santa 🎁</h1>
-  <p class="budget">💷 每份禮物 £15 以內</p>
+  <p class="budget">💷 Gift budget: up to £15</p>
   <p class="hello" id="hello"></p>
   <p class="hint" id="hint"></p>
   <div class="names" id="names"></div>
-  <div class="gift" id="gift" aria-label="打開禮物">
+  <div class="gift" id="gift" aria-label="Open the gift">
     <div class="lid"><div class="bow"><span></span><span></span><i></i></div></div>
     <div class="box"></div>
   </div>
-  <button class="back" id="back">← 揀過名</button>
+  <button class="back" id="back">← Back to names</button>
 </main>
 
 <div class="card" id="card">
-  <p class="small">你要送禮物畀…</p>
+  <p class="small">You are Secret Santa for…</p>
   <div class="emoji">🎉🎄🎉</div>
   <div class="name" id="who"></div>
-  <div class="wl"><b>🌟 <span id="whoName"></span> 嘅願望</b><ul id="theirWishes"></ul></div>
-  <p class="shh">💷 禮物 £15 以內<br>🤫 記住要保密㗎！唔好話畀其他人知呀～</p>
-  <button id="writeMine" class="alt">✏️ 寫我自己嘅願望</button>
-  <button id="again">收埋，到下一位 👉</button>
+  <div class="wl"><b>🌟 <span id="whoName"></span>'s wish list</b><ul id="theirWishes"></ul></div>
+  <p class="shh">💷 Gift budget: up to £15<br>🤫 Shhh! Keep it a secret!</p>
+  <button id="writeMine" class="alt">✏️ Write my wish list</button>
+  <button id="again">Done! Next person 👉</button>
 </div>
 <div class="card wishform" id="wishCard">
-  <p class="small">✨ <b id="meName"></b>，你想要乜嘢禮物？</p>
-  <p class="tiny">最多寫三個，抽到你嘅人會睇到 🎁<br>💷 每份禮物 £15 以內</p>
-  <input maxlength="60" id="w1" placeholder="願望 1 🧸">
-  <input maxlength="60" id="w2" placeholder="願望 2 🎨">
-  <input maxlength="60" id="w3" placeholder="願望 3 🚀">
+  <p class="small">✨ <b id="meName"></b>, what would you like?</p>
+  <p class="tiny">Up to 3 wishes. Your Secret Santa will see them 🎁<br>💷 Gift budget: up to £15</p>
+  <input maxlength="60" id="w1" placeholder="Wish 1 🧸">
+  <input maxlength="60" id="w2" placeholder="Wish 2 🎨">
+  <input maxlength="60" id="w3" placeholder="Wish 3 🚀">
   <p class="tiny" id="wishMsg"></p>
-  <button id="saveWish">💾 儲存願望</button>
-  <button id="closeWish" class="alt">返去</button>
+  <button id="saveWish">💾 Save my wishes</button>
+  <button id="closeWish" class="alt">Back</button>
 </div>
 <canvas id="confetti"></canvas>
 
 <script>
-const D = {"VLrsegao":["cmVoc0E=","5L2s57Sw"],"QdZ2dnZd":["ZWlyYWxhVg==","bWFMIG1hTA=="],"B327vlC-":["bWFMIG1hTA==","5b+D5b+D"],"rIEvKKpq":["UVE=","cmVoc0E="],"EPlkOO3a":["5L2s57Sw","ZWlyYWxhVg=="],"1ukws3rP":["5b+D5b+D","UVE="]};
+const D = {"VLrsegao":["cmVoc0E=","d2VodHRhTQ=="],"QdZ2dnZd":["ZWlyYWxhVg==","bWFMIG1hTA=="],"B327vlC-":["bWFMIG1hTA==","Z2FN"],"rIEvKKpq":["UVE=","cmVoc0E="],"EPlkOO3a":["d2VodHRhTQ==","ZWlyYWxhVg=="],"1ukws3rP":["Z2FN","UVE="]};
 const dec = s => [...new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)))].reverse().join("");
-const AV = {"Asher":"🦖","Valarie":"🦄","Lam Lam":"🐼","QQ":"🐰","細佬":"🐻","心心":"💖"};
+const AV = {"Asher":"🦖","Valarie":"🦄","Lam Lam":"🐼","QQ":"🐰","Matthew":"🐻","Mag":"💖"};
 const kids = Object.values(D).map((e, i) => ({id: "k" + (i + 1), me: dec(e[0]), to: dec(e[1])}));
 const done = new Set(JSON.parse(localStorage.getItem("ss2026done") || "[]"));   // names THIS device opened
 const taken = new Set();                                                         // names any device opened
@@ -162,10 +162,10 @@ async function saveWishes(id, list) {
 async function showTheirWishes() {
   const to = kids.find(x => x.me === cur.to), ul = document.getElementById("theirWishes");
   document.getElementById("whoName").textContent = cur.to;
-  ul.innerHTML = "<li class='none'>載入緊… ⏳</li>";
+  ul.innerHTML = "<li class='none'>Loading… ⏳</li>";
   const w = await getWishes(to.id);
   ul.innerHTML = w.length ? w.map(x => `<li>${x.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</li>`).join("")
-                          : "<li class='none'>佢未寫願望 🙈 遲啲再撳自己個名嚟睇吓</li>";
+                          : "<li class='none'>No wishes yet 🙈 Tap your name again later to check</li>";
 }
 const wishCard = document.getElementById("wishCard");
 document.getElementById("writeMine").addEventListener("click", async () => {
@@ -177,9 +177,9 @@ document.getElementById("writeMine").addEventListener("click", async () => {
 });
 document.getElementById("saveWish").addEventListener("click", async () => {
   const list = ["w1","w2","w3"].map(f => document.getElementById(f).value.trim()).filter(Boolean).slice(0, 3);
-  const msg = document.getElementById("wishMsg"); msg.textContent = "儲存緊… ⏳";
+  const msg = document.getElementById("wishMsg"); msg.textContent = "Saving… ⏳";
   const ok = await saveWishes(kids.find(x => x.me === cur.me).id, list);
-  msg.textContent = ok ? "✅ 儲存咗！抽到你嘅人會睇到" : "😢 儲存唔到，試多次";
+  msg.textContent = ok ? "✅ Saved! Your Secret Santa will see them" : "😢 Couldn't save, please try again";
   if (ok) { chime(3); burst(); }
 });
 document.getElementById("closeWish").addEventListener("click", () => { wishCard.classList.remove("show"); card.classList.add("show"); });
@@ -202,19 +202,19 @@ let cur = null, taps = 0, opened = false;
 async function showList() {
   cur = null; document.body.classList.add("picking");
   await refreshTaken();
-  hello.innerHTML = "聖誕快樂！🎄"; hint.textContent = "揀你自己個名 👇";
+  hello.innerHTML = "Merry Christmas! 🎄"; hint.textContent = "Tap your own name 👇";
   grid.innerHTML = "";
   kids.forEach(k => {
     const mine = done.has(k.me), gone = taken.has(k.me) && !mine;
     const b = document.createElement("button"); b.className = "kid" + (mine || gone ? " done" : "");
-    b.innerHTML = `<span class="av">${AV[k.me] || "⭐"}</span><span>${k.me}</span>${mine ? '<small>你抽咗 ✔</small>' : gone ? '<small>已抽 🔒</small>' : ""}`;
+    b.innerHTML = `<span class="av">${AV[k.me] || "⭐"}</span><span>${k.me}</span>${mine ? '<small>Yours ✔</small>' : gone ? '<small>Taken 🔒</small>' : ""}`;
     b.onclick = async () => {
       if (mine) return pick(k);                       // same device can look again
-      if (gone) { hint.textContent = `🔒 ${k.me} 已經抽咗喇，要保密㗎！`; return; }
-      hint.textContent = "等等… 🎄";
+      if (gone) { hint.textContent = `🔒 ${k.me} has already been opened. Shhh!`; return; }
+      hint.textContent = "Just a moment… 🎄";
       const ok = await claim(k);
-      if (ok === null) { hint.textContent = "上唔到網 😢 試多次"; return; }
-      if (!ok) { taken.add(k.me); hint.textContent = `🔒 ${k.me} 啱啱俾人抽咗！`; return showList(); }
+      if (ok === null) { hint.textContent = "No internet 😢 please try again"; return; }
+      if (!ok) { taken.add(k.me); hint.textContent = `🔒 ${k.me} was just opened by someone else!`; return showList(); }
       done.add(k.me); localStorage.setItem("ss2026done", JSON.stringify([...done]));
       pick(k);
     };
@@ -225,7 +225,7 @@ function pick(k) {
   cur = k; taps = 0; opened = false; chime(1);
   document.body.classList.remove("picking"); gift.classList.remove("open");
   hello.innerHTML = `Hi <b>${k.me}</b>！${AV[k.me] || ""}`;
-  hint.textContent = "撳一下份禮物，睇下你抽到邊個 ✨";
+  hint.textContent = "Tap the present to see who you got ✨";
   document.getElementById("who").textContent = k.to;
 }
 gift.addEventListener("click", () => {
@@ -233,7 +233,7 @@ gift.addEventListener("click", () => {
   taps++;
   if (taps < 3) { // build suspense: shake twice first
     gift.classList.remove("shake"); void gift.offsetWidth; gift.classList.add("shake");
-    hint.textContent = taps === 1 ? "咦？好似郁咗吓… 再撳！🤔" : "就快開喇！最後一下！😆";
+    hint.textContent = taps === 1 ? "Ooh, it moved… tap again! 🤔" : "Almost there! One more tap! 😆";
     chime(taps); return;
   }
   opened = true; gift.classList.add("open"); hint.textContent = "🎉🎉🎉";
