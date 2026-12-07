@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>🎅 Secret Santa 抽籤</title>
+<style>
+  :root { --red:#e63946; --green:#2a9d8f; --gold:#ffd166; --cream:#fff8ec; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; }
+  body {
+    font-family: "Baloo 2", "Comic Sans MS", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+    background: radial-gradient(ellipse at 50% 110%, #2b4f8f 0%, #16244a 55%, #0b1230 100%);
+    color:#fff; text-align:center; user-select:none;
+  }
+  canvas#snow, canvas#confetti { position:fixed; inset:0; pointer-events:none; }
+  canvas#confetti { z-index:5; }
+  /* string of fairy lights */
+  .lights { position:fixed; top:-6px; left:0; right:0; height:60px; display:flex; justify-content:space-around; z-index:2; }
+  .lights::before { content:""; position:absolute; top:14px; left:-5%; width:110%; height:30px; border-bottom:2px solid #1d3b2a; border-radius:0 0 50% 50%; }
+  .bulb { width:14px; height:22px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; margin-top:22px; animation:twinkle 1.6s infinite ease-in-out; }
+  .bulb:nth-child(4n+1){ background:var(--red); color:var(--red); }
+  .bulb:nth-child(4n+2){ background:var(--gold); color:var(--gold); animation-delay:.4s; }
+  .bulb:nth-child(4n+3){ background:#4cc9f0; color:#4cc9f0; animation-delay:.8s; }
+  .bulb:nth-child(4n){ background:#80ed99; color:#80ed99; animation-delay:1.2s; }
+  .bulb:nth-child(odd){ margin-top:30px; }
+  @keyframes twinkle { 0%,100%{ box-shadow:0 0 14px 4px currentColor; opacity:1 } 50%{ box-shadow:0 0 3px 0 currentColor; opacity:.45 } }
+
+  main { position:relative; z-index:3; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:70px 18px 30px; }
+  h1 { font-size:clamp(28px,8vw,46px); margin:0 0 6px; text-shadow:0 3px 0 #b5172a, 0 6px 18px rgba(0,0,0,.4); letter-spacing:1px; }
+  .hello { font-size:clamp(20px,5.6vw,28px); margin:4px 0 2px; }
+  .hello b { color:var(--gold); }
+  .hint { opacity:.85; font-size:clamp(15px,4.2vw,19px); margin:4px 0 18px; min-height:1.4em; }
+
+  /* the gift */
+  .gift { position:relative; width:min(62vw,260px); height:min(62vw,260px); cursor:pointer; margin:10px auto 0; animation:wiggle 2.2s infinite ease-in-out; transform-origin:50% 90%; }
+  .gift:active { transform:scale(.96); }
+  @keyframes wiggle { 0%,70%,100%{ transform:rotate(0) } 75%{ transform:rotate(-6deg) } 80%{ transform:rotate(6deg) } 85%{ transform:rotate(-4deg) } 90%{ transform:rotate(3deg) } }
+  .box { position:absolute; left:6%; right:6%; bottom:0; height:64%; background:var(--red); border-radius:10px; box-shadow:inset 0 -14px 0 rgba(0,0,0,.15), 0 14px 24px rgba(0,0,0,.35);
+         background-image: radial-gradient(circle, rgba(255,255,255,.25) 3px, transparent 4px); background-size:26px 26px; }
+  .box::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:18%; transform:translateX(-50%); background:var(--gold); }
+  .lid { position:absolute; left:0; right:0; top:22%; height:20%; background:#ff5a67; border-radius:10px; z-index:2; box-shadow:0 6px 0 rgba(0,0,0,.15); transition:transform .9s cubic-bezier(.2,1.6,.4,1), opacity .9s; }
+  .lid::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:18%; transform:translateX(-50%); background:var(--gold); }
+  .bow { position:absolute; left:50%; top:-48%; width:70%; height:70%; transform:translateX(-50%); }
+  .bow span { position:absolute; top:20%; width:46%; height:70%; background:var(--gold); border-radius:50% 50% 50% 50%; border:5px solid #f4b400; }
+  .bow span:first-child { left:2%; transform:rotate(-30deg); }
+  .bow span:nth-child(2){ right:2%; transform:rotate(30deg); }
+  .bow i { position:absolute; left:50%; top:45%; width:22%; height:30%; transform:translateX(-50%); background:#f4b400; border-radius:50%; }
+  .gift.open { animation:none; }
+  .gift.open .lid { transform:translate(30%,-170%) rotate(35deg); opacity:0; }
+  .gift.shake { animation:shake .5s linear 2; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px) rotate(-4deg)} 40%{transform:translateX(10px) rotate(4deg)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
+
+  /* reveal card */
+  .card { position:fixed; left:50%; top:50%; z-index:6; width:min(88vw,380px); padding:26px 22px 24px; border-radius:26px; background:var(--cream); color:#3d2c1e;
+          box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 0 6px #fff, inset 0 0 0 10px var(--red);
+          transform:translate(-50%,-50%) scale(0) rotate(-12deg); opacity:0; transition:transform .8s cubic-bezier(.2,1.5,.4,1), opacity .4s; }
+  .card.show { transform:translate(-50%,-50%) scale(1) rotate(0); opacity:1; }
+  .card .small { font-size:18px; margin:0; }
+  .card .name { font-size:clamp(44px,14vw,64px); font-weight:800; color:var(--red); margin:8px 0 4px; line-height:1.1; animation:bounce 1.4s infinite ease-in-out; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .card .emoji { font-size:44px; margin:2px 0 6px; }
+  .card .shh { font-size:17px; margin:10px 0 0; background:#ffe8a3; border-radius:14px; padding:10px 12px; }
+  .card button { margin-top:16px; font:inherit; font-size:17px; border:0; border-radius:999px; padding:10px 22px; background:var(--green); color:#fff; box-shadow:0 4px 0 #1d6f66; }
+
+  /* santa sleigh flying across */
+  .sleigh { position:fixed; top:18%; left:110%; font-size:42px; z-index:1; animation:fly 14s linear infinite; white-space:nowrap; }
+  @keyframes fly { 0%{ left:110%; transform:translateY(0) } 50%{ transform:translateY(-30px) } 100%{ left:-260px; transform:translateY(0) } }
+  .ground { position:fixed; bottom:-40px; left:-10%; width:120%; height:110px; background:#f2f6ff; border-radius:50% 50% 0 0; z-index:2; box-shadow:0 -6px 20px rgba(255,255,255,.25); }
+  .trees { position:fixed; bottom:30px; left:0; right:0; z-index:2; display:flex; justify-content:space-between; padding:0 4%; font-size:46px; pointer-events:none; }
+  .nolink .gift { display:none; }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<div class="sleigh">🦌🦌🛷🎅</div>
+<div class="ground"></div>
+<div class="trees"><span>🎄</span><span>⛄</span><span>🎄</span></div>
+
+<main id="main">
+  <h1>🎁 Secret Santa 🎁</h1>
+  <p class="hello" id="hello"></p>
+  <p class="hint" id="hint"></p>
+  <div class="gift" id="gift" aria-label="打開禮物">
+    <div class="lid"><div class="bow"><span></span><span></span><i></i></div></div>
+    <div class="box"></div>
+  </div>
+</main>
+
+<div class="card" id="card">
+  <p class="small">你要送禮物畀…</p>
+  <div class="emoji">🎉🎄🎉</div>
+  <div class="name" id="who"></div>
+  <p class="shh">🤫 記住要保密㗎！<br>唔好話畀其他人知呀～</p>
+  <button id="again">再睇多次動畫</button>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+const D = {"VLrsegao":["cmVoc0E=","5L2s57Sw"],"QdZ2dnZd":["ZWlyYWxhVg==","bWFMIG1hTA=="],"B327vlC-":["bWFMIG1hTA==","5b+D5b+D"],"rIEvKKpq":["UVE=","cmVoc0E="],"EPlkOO3a":["5L2s57Sw","ZWlyYWxhVg=="],"1ukws3rP":["5b+D5b+D","UVE="]};
+const dec = s => [...new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)))].reverse().join("");
+const k = new URLSearchParams(location.search).get("k") || location.hash.slice(1);
+const entry = D[k];
+
+// fairy lights
+const L = document.getElementById("lights");
+for (let i = 0; i < Math.max(10, Math.floor(innerWidth / 38)); i++) L.appendChild(Object.assign(document.createElement("div"), {className:"bulb"}));
+
+const hello = document.getElementById("hello"), hint = document.getElementById("hint");
+const gift = document.getElementById("gift"), card = document.getElementById("card");
+if (!entry) {
+  document.body.classList.add("nolink");
+  hello.innerHTML = "聖誕快樂！🎄";
+  hint.textContent = "請用爸爸媽媽 send 畀你嗰條專屬連結打開 🎅";
+} else {
+  hello.innerHTML = `Hi <b>${dec(entry[0])}</b>！👋`;
+  hint.textContent = "撳一下份禮物，睇下你抽到邊個 ✨";
+  document.getElementById("who").textContent = dec(entry[1]);
+}
+
+let taps = 0, opened = false;
+gift.addEventListener("click", () => {
+  if (opened || !entry) return;
+  taps++;
+  if (taps < 3) { // build suspense: shake twice first
+    gift.classList.remove("shake"); void gift.offsetWidth; gift.classList.add("shake");
+    hint.textContent = taps === 1 ? "咦？好似郁咗吓… 再撳！🤔" : "就快開喇！最後一下！😆";
+    chime(taps); return;
+  }
+  opened = true; gift.classList.add("open"); hint.textContent = "🎉🎉🎉";
+  chime(3); setTimeout(() => { burst(); card.classList.add("show"); }, 550);
+});
+document.getElementById("again").addEventListener("click", () => {
+  card.classList.remove("show"); gift.classList.remove("open"); opened = false; taps = 2;
+  hint.textContent = "再撳一下份禮物 ✨";
+});
+
+// little chime with WebAudio (no files)
+let ac;
+function chime(n) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = n < 3 ? [659 + n * 80] : [523, 659, 784, 1047];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.12;
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.55);
+    });
+  } catch (e) {}
+}
+
+// snow
+const sc = document.getElementById("snow"), sx = sc.getContext("2d");
+let flakes = [];
+function sizeAll() { for (const c of [sc, cc]) { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; } }
+function initSnow() { flakes = Array.from({length: Math.floor(innerWidth / 6)}, () => ({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, s: .3 + Math.random() * .8, w: Math.random() * 6})); }
+// confetti
+const cc = document.getElementById("confetti"), cx = cc.getContext("2d");
+let bits = [];
+const COLS = ["#e63946","#ffd166","#2a9d8f","#4cc9f0","#f72585","#80ed99","#fff"];
+function burst() {
+  const W = cc.width, H = cc.height;
+  for (let i = 0; i < 220; i++) bits.push({x: W/2, y: H*0.55, vx: (Math.random()-.5) * 26 * devicePixelRatio, vy: (-Math.random()*22 - 6) * devicePixelRatio,
+    w: (6 + Math.random()*8) * devicePixelRatio, h: (4 + Math.random()*6) * devicePixelRatio, c: COLS[i % COLS.length], r: Math.random()*6, vr: (Math.random()-.5)*.4, star: Math.random() < .2});
+}
+function star(ctx, r) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, rr = i % 2 ? r/2.2 : r; ctx.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); }
+let t = 0;
+function frame() {
+  t += 0.016;
+  const W = sc.width, H = sc.height;
+  sx.clearRect(0, 0, W, H); sx.fillStyle = "rgba(255,255,255,.9)";
+  for (const f of flakes) {
+    f.y += f.s * 0.0025; f.x += Math.sin(t + f.w) * 0.0006;
+    if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+    sx.beginPath(); sx.arc(f.x * W, f.y * H, f.r * devicePixelRatio, 0, 7); sx.fill();
+  }
+  cx.clearRect(0, 0, cc.width, cc.height);
+  bits = bits.filter(b => b.y < cc.height + 40);
+  for (const b of bits) {
+    b.vy += 0.55 * devicePixelRatio; b.vx *= 0.985; b.x += b.vx; b.y += b.vy * 0.6; b.r += b.vr;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c;
+    b.star ? star(cx, b.w) : cx.fillRect(-b.w/2, -b.h/2, b.w, b.h); cx.restore();
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", () => { sizeAll(); initSnow(); });
+sizeAll(); initSnow(); frame();
+</script>
+</body>
+</html>
