@@ -62,6 +62,15 @@
   @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
   .card .emoji { font-size:44px; margin:2px 0 6px; }
   .card .shh { font-size:17px; margin:10px 0 0; background:#ffe8a3; border-radius:14px; padding:10px 12px; }
+  .wl { background:#fff; border-radius:16px; padding:10px 14px; margin:10px 0 0; text-align:left; font-size:16px; }
+  .wl ul { margin:6px 0 0; padding-left:22px; } .wl li { margin:3px 0; } .wl .none { list-style:none; margin-left:-22px; opacity:.7; }
+  .card .shh { font-size:15px; padding:8px 10px; }
+  .card { max-height:92vh; overflow:auto; }
+  .card button.alt { background:var(--gold); color:#3d2c1e; box-shadow:0 4px 0 #d9a520; margin-right:6px; }
+  .wishform input { display:block; width:100%; font:inherit; font-size:18px; margin:8px 0; padding:10px 12px; border:3px solid #f1d9a7; border-radius:14px; background:#fff; color:#3d2c1e; }
+  .wishform input:focus { outline:none; border-color:var(--red); }
+  .budget { margin:0 0 4px; font-size:16px; background:rgba(255,209,102,.2); border:1px solid rgba(255,209,102,.6); border-radius:999px; padding:3px 14px; color:var(--gold); }
+  .tiny { font-size:14px; margin:4px 0; opacity:.8; }
   .card button { margin-top:16px; font:inherit; font-size:17px; border:0; border-radius:999px; padding:10px 22px; background:var(--green); color:#fff; box-shadow:0 4px 0 #1d6f66; }
 
   /* santa sleigh flying across */
@@ -93,6 +102,7 @@
 
 <main id="main">
   <h1>🎁 Secret Santa 🎁</h1>
+  <p class="budget">💷 每份禮物 £15 以內</p>
   <p class="hello" id="hello"></p>
   <p class="hint" id="hint"></p>
   <div class="names" id="names"></div>
@@ -107,8 +117,20 @@
   <p class="small">你要送禮物畀…</p>
   <div class="emoji">🎉🎄🎉</div>
   <div class="name" id="who"></div>
-  <p class="shh">🤫 記住要保密㗎！<br>唔好話畀其他人知呀～</p>
+  <div class="wl"><b>🌟 <span id="whoName"></span> 嘅願望</b><ul id="theirWishes"></ul></div>
+  <p class="shh">💷 禮物 £15 以內<br>🤫 記住要保密㗎！唔好話畀其他人知呀～</p>
+  <button id="writeMine" class="alt">✏️ 寫我自己嘅願望</button>
   <button id="again">收埋，到下一位 👉</button>
+</div>
+<div class="card wishform" id="wishCard">
+  <p class="small">✨ <b id="meName"></b>，你想要乜嘢禮物？</p>
+  <p class="tiny">最多寫三個，抽到你嘅人會睇到 🎁<br>💷 每份禮物 £15 以內</p>
+  <input maxlength="60" id="w1" placeholder="願望 1 🧸">
+  <input maxlength="60" id="w2" placeholder="願望 2 🎨">
+  <input maxlength="60" id="w3" placeholder="願望 3 🚀">
+  <p class="tiny" id="wishMsg"></p>
+  <button id="saveWish">💾 儲存願望</button>
+  <button id="closeWish" class="alt">返去</button>
 </div>
 <canvas id="confetti"></canvas>
 
@@ -126,6 +148,42 @@ async function refreshTaken() {
     try { const r = await fetch(`${FS}/secret_santa_2026/${k.id}?key=${KEY}`, {cache: "no-store"}); if (r.ok) taken.add(k.me); } catch (e) {}
   }));
 }
+async function getWishes(id) {
+  try { const r = await fetch(`${FS}/secret_santa_2026_wishes/${id}?key=${KEY}`, {cache: "no-store"});
+        if (!r.ok) return [];
+        const j = await r.json(); return ((j.fields && j.fields.w && j.fields.w.arrayValue.values) || []).map(v => v.stringValue).filter(Boolean);
+  } catch (e) { return []; }
+}
+async function saveWishes(id, list) {
+  const body = {fields: {w: {arrayValue: {values: list.map(x => ({stringValue: x}))}}}};
+  try { const r = await fetch(`${FS}/secret_santa_2026_wishes/${id}?key=${KEY}`, {method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}); return r.ok; }
+  catch (e) { return false; }
+}
+async function showTheirWishes() {
+  const to = kids.find(x => x.me === cur.to), ul = document.getElementById("theirWishes");
+  document.getElementById("whoName").textContent = cur.to;
+  ul.innerHTML = "<li class='none'>載入緊… ⏳</li>";
+  const w = await getWishes(to.id);
+  ul.innerHTML = w.length ? w.map(x => `<li>${x.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</li>`).join("")
+                          : "<li class='none'>佢未寫願望 🙈 遲啲再撳自己個名嚟睇吓</li>";
+}
+const wishCard = document.getElementById("wishCard");
+document.getElementById("writeMine").addEventListener("click", async () => {
+  card.classList.remove("show");
+  document.getElementById("meName").textContent = cur.me; document.getElementById("wishMsg").textContent = "";
+  const mine = kids.find(x => x.me === cur.me), w = await getWishes(mine.id);
+  ["w1","w2","w3"].forEach((f, i) => document.getElementById(f).value = w[i] || "");
+  wishCard.classList.add("show");
+});
+document.getElementById("saveWish").addEventListener("click", async () => {
+  const list = ["w1","w2","w3"].map(f => document.getElementById(f).value.trim()).filter(Boolean).slice(0, 3);
+  const msg = document.getElementById("wishMsg"); msg.textContent = "儲存緊… ⏳";
+  const ok = await saveWishes(kids.find(x => x.me === cur.me).id, list);
+  msg.textContent = ok ? "✅ 儲存咗！抽到你嘅人會睇到" : "😢 儲存唔到，試多次";
+  if (ok) { chime(3); burst(); }
+});
+document.getElementById("closeWish").addEventListener("click", () => { wishCard.classList.remove("show"); card.classList.add("show"); });
+
 async function claim(k) {   // true = this device got it first
   const body = {writes: [{update: {name: `projects/worldcup-bet-2026/databases/(default)/documents/secret_santa_2026/${k.id}`, fields: {}},
                 currentDocument: {exists: false}, updateTransforms: [{fieldPath: "claimed", setToServerValue: "REQUEST_TIME"}]}]};
@@ -179,7 +237,7 @@ gift.addEventListener("click", () => {
     chime(taps); return;
   }
   opened = true; gift.classList.add("open"); hint.textContent = "🎉🎉🎉";
-  chime(3); setTimeout(() => { burst(); card.classList.add("show"); }, 550);
+  chime(3); showTheirWishes(); setTimeout(() => { burst(); card.classList.add("show"); }, 550);
 });
 document.getElementById("again").addEventListener("click", () => { card.classList.remove("show"); showList(); });
 document.getElementById("back").addEventListener("click", showList);
