@@ -69,6 +69,18 @@
   @keyframes fly { 0%{ left:110%; transform:translateY(0) } 50%{ transform:translateY(-30px) } 100%{ left:-260px; transform:translateY(0) } }
   .ground { position:fixed; bottom:-40px; left:-10%; width:120%; height:110px; background:#f2f6ff; border-radius:50% 50% 0 0; z-index:2; box-shadow:0 -6px 20px rgba(255,255,255,.25); }
   .trees { position:fixed; bottom:30px; left:0; right:0; z-index:2; display:flex; justify-content:space-between; padding:0 4%; font-size:46px; pointer-events:none; }
+  .names { display:none; grid-template-columns:repeat(2, minmax(120px, 160px)); gap:14px; margin-top:6px; }
+  .picking .names { display:grid; }
+  .picking .gift, .picking .back { display:none; }
+  .kid { font:inherit; font-size:21px; color:#3d2c1e; background:var(--cream); border:0; border-radius:20px; padding:12px 8px 10px; display:flex; flex-direction:column; align-items:center; gap:2px;
+         box-shadow:0 5px 0 #c9b79c, 0 10px 20px rgba(0,0,0,.3); animation:pop .5s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; }
+  .kid:nth-child(2){animation-delay:.07s} .kid:nth-child(3){animation-delay:.14s} .kid:nth-child(4){animation-delay:.21s} .kid:nth-child(5){animation-delay:.28s} .kid:nth-child(6){animation-delay:.35s}
+  .kid:active { transform:translateY(4px); box-shadow:0 1px 0 #c9b79c; }
+  .kid .av { font-size:38px; display:inline-block; animation:bounce 1.6s infinite ease-in-out; }
+  .kid small { font-size:13px; color:var(--green); }
+  .kid.done { opacity:.6; }
+  @keyframes pop { from{ transform:scale(0) } to{ transform:scale(1) } }
+  .back { position:relative; z-index:3; margin-top:26px; font:inherit; font-size:16px; color:#fff; background:rgba(255,255,255,.15); border:0; border-radius:999px; padding:8px 18px; }
   .nolink .gift { display:none; }
 </style>
 </head>
@@ -83,10 +95,12 @@
   <h1>🎁 Secret Santa 🎁</h1>
   <p class="hello" id="hello"></p>
   <p class="hint" id="hint"></p>
+  <div class="names" id="names"></div>
   <div class="gift" id="gift" aria-label="打開禮物">
     <div class="lid"><div class="bow"><span></span><span></span><i></i></div></div>
     <div class="box"></div>
   </div>
+  <button class="back" id="back">← 揀過名</button>
 </main>
 
 <div class="card" id="card">
@@ -94,35 +108,52 @@
   <div class="emoji">🎉🎄🎉</div>
   <div class="name" id="who"></div>
   <p class="shh">🤫 記住要保密㗎！<br>唔好話畀其他人知呀～</p>
-  <button id="again">再睇多次動畫</button>
+  <button id="again">收埋，到下一位 👉</button>
 </div>
 <canvas id="confetti"></canvas>
 
 <script>
 const D = {"VLrsegao":["cmVoc0E=","5L2s57Sw"],"QdZ2dnZd":["ZWlyYWxhVg==","bWFMIG1hTA=="],"B327vlC-":["bWFMIG1hTA==","5b+D5b+D"],"rIEvKKpq":["UVE=","cmVoc0E="],"EPlkOO3a":["5L2s57Sw","ZWlyYWxhVg=="],"1ukws3rP":["5b+D5b+D","UVE="]};
 const dec = s => [...new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)))].reverse().join("");
-const k = new URLSearchParams(location.search).get("k") || location.hash.slice(1);
-const entry = D[k];
+const AV = {"Asher":"🦖","Valarie":"🦄","Lam Lam":"🐼","QQ":"🐰","細佬":"🐻","心心":"💖"};
+const kids = Object.values(D).map(e => ({me: dec(e[0]), to: dec(e[1])}));
+const done = new Set(JSON.parse(localStorage.getItem("ss2026done") || "[]"));
 
 // fairy lights
 const L = document.getElementById("lights");
 for (let i = 0; i < Math.max(10, Math.floor(innerWidth / 38)); i++) L.appendChild(Object.assign(document.createElement("div"), {className:"bulb"}));
 
 const hello = document.getElementById("hello"), hint = document.getElementById("hint");
-const gift = document.getElementById("gift"), card = document.getElementById("card");
-if (!entry) {
-  document.body.classList.add("nolink");
-  hello.innerHTML = "聖誕快樂！🎄";
-  hint.textContent = "請用爸爸媽媽 send 畀你嗰條專屬連結打開 🎅";
-} else {
-  hello.innerHTML = `Hi <b>${dec(entry[0])}</b>！👋`;
-  hint.textContent = "撳一下份禮物，睇下你抽到邊個 ✨";
-  document.getElementById("who").textContent = dec(entry[1]);
-}
+const gift = document.getElementById("gift"), card = document.getElementById("card"), grid = document.getElementById("names");
+let cur = null, taps = 0, opened = false;
 
-let taps = 0, opened = false;
+function showList() {
+  cur = null; document.body.classList.add("picking");
+  hello.innerHTML = "聖誕快樂！🎄"; hint.textContent = "揀你自己個名 👇";
+  grid.innerHTML = "";
+  kids.forEach(k => {
+    const b = document.createElement("button"); b.className = "kid" + (done.has(k.me) ? " done" : "");
+    b.innerHTML = `<span class="av">${AV[k.me] || "⭐"}</span><span>${k.me}</span>${done.has(k.me) ? '<small>已抽 🔒</small>' : ""}`;
+    b.onclick = () => {
+      if (done.has(k.me)) {
+        const c = prompt(k.me + " 已經抽咗喇 🤫
+要大人密碼先睇得返：");
+        if (c !== "2512") { hint.textContent = "🔒 已經抽咗，要保密㗎！"; return; }
+      }
+      pick(k);
+    };
+    grid.appendChild(b);
+  });
+}
+function pick(k) {
+  cur = k; taps = 0; opened = false; chime(1);
+  document.body.classList.remove("picking"); gift.classList.remove("open");
+  hello.innerHTML = `Hi <b>${k.me}</b>！${AV[k.me] || ""}`;
+  hint.textContent = "撳一下份禮物，睇下你抽到邊個 ✨";
+  document.getElementById("who").textContent = k.to;
+}
 gift.addEventListener("click", () => {
-  if (opened || !entry) return;
+  if (opened || !cur) return;
   taps++;
   if (taps < 3) { // build suspense: shake twice first
     gift.classList.remove("shake"); void gift.offsetWidth; gift.classList.add("shake");
@@ -130,12 +161,12 @@ gift.addEventListener("click", () => {
     chime(taps); return;
   }
   opened = true; gift.classList.add("open"); hint.textContent = "🎉🎉🎉";
+  done.add(cur.me); localStorage.setItem("ss2026done", JSON.stringify([...done]));
   chime(3); setTimeout(() => { burst(); card.classList.add("show"); }, 550);
 });
-document.getElementById("again").addEventListener("click", () => {
-  card.classList.remove("show"); gift.classList.remove("open"); opened = false; taps = 2;
-  hint.textContent = "再撳一下份禮物 ✨";
-});
+document.getElementById("again").addEventListener("click", () => { card.classList.remove("show"); showList(); });
+document.getElementById("back").addEventListener("click", showList);
+showList();
 
 // little chime with WebAudio (no files)
 let ac;
