@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en-GB" data-lang="en" data-alt="../../zh/lab/hk-bfa-revit/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK BFA Check for Revit: accessibility self-check button</title>
+<meta name="description" content="A free button inside Revit that sets the doors, corridors and ramps in a model against Hong Kong&#x27;s Building (Planning) Regulations and zooms to each result. An early self-check, not proof of compliance.">
+<meta name="author" content="Anzon Wong">
+
+<link rel="canonical" href="https://anzonwong.com/lab/hk-bfa-revit/">
+<link rel="alternate" hreflang="en-GB" href="https://anzonwong.com/lab/hk-bfa-revit/">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://anzonwong.com/zh/lab/hk-bfa-revit/">
+<link rel="alternate" hreflang="x-default" href="https://anzonwong.com/lab/hk-bfa-revit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anzon Wong">
+<meta property="og:title" content="HK BFA Check for Revit: accessibility self-check button">
+<meta property="og:description" content="A free button inside Revit that sets the doors, corridors and ramps in a model against Hong Kong&#x27;s Building (Planning) Regulations and zooms to each result. An early self-check, not proof of compliance.">
+<meta property="og:url" content="https://anzonwong.com/lab/hk-bfa-revit/">
+<meta property="og:image" content="https://anzonwong.com/img/og/hk-bfa-revit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HK BFA Check for Revit: accessibility self-check button">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1c1a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23f5f2ec' text-anchor='middle'%3EAW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://anzonwong.com/#website","url":"https://anzonwong.com/","name":"Anzon Wong","inLanguage":["en-GB","zh-Hant-HK"],"publisher":{"@id":"https://anzonwong.com/#person"}},{"@type":"Person","@id":"https://anzonwong.com/#person","name":"Anzon Wong","jobTitle":"Architect","url":"https://anzonwong.com/","email":"mailto:anzon@anzonwong.com","image":"https://anzonwong.com/img/about/portrait-800.webp","knowsLanguage":["en","yue","zh-Hant"],"brand":{"@type":"Brand","name":"AW Design","description":"The practice label Anzon Wong uses for his own design work and tools. Not a registered company."},"sameAs":["https://www.linkedin.com/in/wong-yuen-ho-anzon-8056b7201/","https://www.facebook.com/anzonwong"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anzon Wong","item":"https://anzonwong.com/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://anzonwong.com/lab/"},{"@type":"ListItem","position":3,"name":"HK BFA Check for Revit: accessibility self-check button","item":"https://anzonwong.com/lab/hk-bfa-revit/"}]},{"@type":"WebPage","@id":"https://anzonwong.com/lab/hk-bfa-revit/#page","url":"https://anzonwong.com/lab/hk-bfa-revit/","name":"HK BFA Check for Revit: accessibility self-check button","description":"A free button inside Revit that sets the doors, corridors and ramps in a model against Hong Kong's Building (Planning) Regulations and zooms to each result. An early self-check, not proof of compliance.","inLanguage":"en-GB","isPartOf":{"@id":"https://anzonwong.com/#website"},"primaryImageOfPage":"https://anzonwong.com/img/og/hk-bfa-revit.jpg"}]}</script>
+<style>
+/* Anzon Wong home site. Option D: Index (design standard v0.2).
+   RESKIN 2026-11-08: the 8 Nov home's palette and type (ink #06070a, paper #eceef0, greys #a9aeb4/#c8ccd0, lime #c8ff2e
+   only on dark surfaces; Archivo, JetBrains Mono, Noto Sans TC). Content pages read on paper with a dark header and footer.
+   Lab tool pages (<body class="aw-tool">) keep the old tokens below, so their app UIs are unchanged. */
+:root{
+  --paper:#eceef0; --card:#f7f8f9; --ink:#06070a; --ink-2:#2a2f35; --muted:#555c64;
+  --rule:#c3c8cd; --rule-2:#dde0e3; --accent:#3e5500; --accent-ink:#3e5500;
+  --serif:"Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --sans:"Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --k0:#06070a; --k1:#0c0f13; --kp:#eceef0; --kc:#a9aeb4; --kch:#c8ccd0; --kacc:#c8ff2e; --acc:#c8ff2e; --aw-accent:#c8ff2e;
+  --krule:rgba(200,204,208,.18); --kg:clamp(16px,4vw,56px);
+  --kf-en:"Archivo",system-ui,sans-serif; --kf-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --kf-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,48px); --max:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.aw-tool{
+  --paper:#f5f2ec; --card:#fbfaf7; --ink:#1d1c1a; --ink-2:#4a4741; --muted:#6f6a60;
+  --rule:#d9d3c7; --rule-2:#e8e3d9; --accent:#9c4a2f; --accent-ink:#7d3a24;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif TC","Songti TC","Microsoft JhengHei",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* language: EN by default, zh when <html data-lang="zh"> */
+:root:not([data-lang="zh"]) .zh{display:none!important}
+:root[data-lang="zh"] .en{display:none!important}
+:root[data-lang="zh"] body{line-height:1.75;letter-spacing:.02em}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* header (RESKIN 2026-11-08): the home's dark bar. Only --k* tokens, so it looks the same on tool pages */
+.top{position:relative;z-index:30;background:var(--k0);color:var(--kp);border-bottom:1px solid var(--krule)}
+.top .tb{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px;padding:0 var(--kg)}
+.mark{display:flex;gap:.6em;align-items:center;text-decoration:none;color:var(--kp);flex:none}
+.mark:hover{color:var(--kp)}
+.awm{width:34px;height:34px;color:var(--kp);flex:none;display:block}
+.awm .aw-grid{display:none}
+.mark b{font-family:var(--kf-en);font-stretch:125%;font-weight:800;letter-spacing:.02em;font-size:15px;line-height:1}
+.mark i{font-style:normal;font-family:var(--kf-en);font-stretch:75%;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;color:var(--kc);line-height:1}
+.snav{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);margin-left:auto;min-width:0}
+.snav a{text-decoration:none;font-family:var(--kf-en);font-stretch:75%;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--kch);white-space:nowrap;padding:6px 0;line-height:1.2;border-bottom:1px solid transparent;transition:color .2s}
+:root[data-lang="zh"] .snav a{font-family:var(--kf-zh);font-stretch:100%;letter-spacing:.06em;font-size:13px}
+.snav a:hover,.snav a:focus-visible{color:var(--kacc)}
+.snav a[aria-current="page"]{color:var(--kp);border-bottom-color:var(--kacc)}
+.snav a.lang{border:1px solid var(--kacc);color:var(--kacc);padding:4px 9px;border-radius:2px;font-family:var(--kf-en);font-stretch:100%;letter-spacing:.06em;font-size:12px;background:transparent;cursor:pointer}
+:root[data-lang="zh"] .snav a.lang{font-family:var(--kf-en);font-size:12px}
+.snav a.lang:hover,.snav a.lang:focus-visible{background:var(--kacc);color:var(--k0)}
+.top :focus-visible,.foot :focus-visible{outline-color:var(--kacc)}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(36px,5.2vw,68px);line-height:1.05;letter-spacing:-.015em}
+:root[data-lang="zh"] h1{letter-spacing:.02em;line-height:1.15}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.15}
+h3{font-size:21px;line-height:1.2}
+.label{font:12px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding-top:.6em}
+.lede{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--ink-2);max-width:34em;margin:24px 0 0}
+.kind{display:block;font:11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* page head + ruled sections (2fr label / 10fr content) */
+.head{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter);padding:clamp(40px,7vw,96px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter);padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.prose{max-width:38em}
+.prose p{margin:0 0 1em}
+.prose p:last-child{margin-bottom:0}
+.note{color:var(--ink-2)}
+
+/* home intro */
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:clamp(32px,5vw,56px) 0 40px;align-items:end}
+.intro p{font:400 clamp(26px,3vw,42px)/1.18 var(--serif);margin:0;letter-spacing:-.005em}
+:root[data-lang="zh"] .intro p{line-height:1.35;letter-spacing:.02em}
+.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.meta div{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.meta b{display:block;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+/* selected strip */
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:46px}
+.sel a{text-decoration:none;display:block;min-width:0}
+.sel img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--rule-2)}
+.sel span{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13.5px}
+.sel b{font:400 17px var(--serif)}
+.sel i{font:11px var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.sel a:hover b{color:var(--accent)}
+
+/* index controls */
+.ix-wrap{margin:0 0 8px}
+.ctl{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:transparent;padding:5px 10px;border-radius:3px;cursor:pointer;font:12.5px var(--sans);color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.chip sup{font:10px var(--mono);color:var(--muted);margin-left:3px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.on sup{color:var(--rule)}
+.ctl-t{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.count{font:11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:2px 0}
+.search input{border:0;background:transparent;font:15px var(--serif);width:220px;outline:none;color:var(--ink);padding:2px 0}
+.search input::placeholder{color:var(--muted)}
+.search kbd{font:10px var(--mono);border:1px solid var(--rule);padding:1px 5px;border-radius:2px;color:var(--muted)}
+
+/* the index table */
+.ix{width:100%;border-collapse:collapse}
+.ix thead th{font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0;white-space:nowrap}
+.ix thead th button{all:unset;cursor:pointer;display:block;padding:12px 10px 8px 0}
+.ix thead th button:hover{color:var(--ink)}
+.ix thead th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ix thead th.s button::after{content:" \2193";color:var(--accent)}
+.ix thead th.s.r button::after{content:" \2191"}
+.ix tbody tr{border-top:1px solid var(--rule);cursor:pointer}
+.ix tbody tr:last-child{border-bottom:1px solid var(--rule)}
+.ix td{padding:13px 10px 13px 0;vertical-align:baseline}
+.ix td.no{font:11.5px var(--mono);color:var(--muted);width:64px;white-space:nowrap}
+.ix td.ti{font:400 23px/1.2 var(--serif)}
+.ix td.ti a{text-decoration:none}
+.ix .alt{font:400 14px var(--serif);color:var(--muted);margin-left:12px}
+.ix .sub{display:none}
+.ix td.ty,.ix td.pl{font-size:13.5px;color:var(--ink-2)}
+.ix td.ty{max-width:240px}
+.ix td.pl{white-space:nowrap}
+.ix td.yr{font:12.5px var(--mono);color:var(--ink-2);width:60px}
+.ix td.go{width:30px;text-align:right;color:var(--muted)}
+.ix .tag{margin-left:10px;vertical-align:middle}
+.ix tbody:hover tr td,.ix tbody:hover tr .alt{color:var(--muted)}
+.ix tbody tr:hover td,.ix tbody tr.kb td{color:var(--ink)!important}
+.ix tbody tr:hover td.go,.ix tbody tr.kb td.go,.ix tbody tr:hover td.ti a{color:var(--accent)!important}
+.ix tbody tr.kb{background:var(--card)}
+.ix .sum{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:8px 0 0;max-width:42em}
+.ix .disc{font:13px/1.5 var(--sans);font-style:italic;color:var(--muted);margin:6px 0 0;max-width:42em}
+:root[data-lang="zh"] .ix .disc{font-style:normal}
+.ix tbody:hover tr .sum,.ix tbody:hover tr .disc{color:var(--muted)}
+.ix tbody tr:hover .sum{color:var(--ink-2)!important}
+.xp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;margin:12px 0 4px;font:14px/1.5 var(--sans);cursor:default}
+.xp[hidden]{display:none}
+.xp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--rule-2)}
+.xp p{margin:0 0 8px;color:var(--ink-2)}
+.xp .xd{font-size:13px;color:var(--muted)}
+.xp a.open{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.xp.noimg{grid-template-columns:1fr}
+.empty{padding:30px 0;color:var(--muted);font:400 18px var(--serif)}
+
+/* Work / Lab card grid (.gx): 3 / 2 / 1 columns, 4:3 thumbnail, calm hover */
+.gx{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+.gc{min-width:0}
+.gc[hidden]{display:none}
+.gc-a{display:block;text-decoration:none;color:inherit}
+.gc-im{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:var(--rule-2);transition:transform .2s ease,border-color .2s ease}
+.gc-im img{width:100%;height:100%;object-fit:cover}
+.gc-im.noimg{display:flex;align-items:flex-end;padding:14px;font:12px var(--mono);color:var(--muted)}
+.gc-no{display:inline-block;font:11px var(--mono);letter-spacing:.06em;color:var(--muted);margin:14px 0 4px}
+.gc .tag{margin-left:10px;vertical-align:1px}
+.gc-ti{font:400 23px/1.2 var(--serif);margin:0}
+.gc-ti .alt{display:block;font:400 14px/1.4 var(--serif);color:var(--muted);margin-top:3px}
+.gc .sum{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:8px 0 0}
+.gc-meta{font:11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+:root[data-lang="zh"] .gc-meta{letter-spacing:.1em}
+.gc .disc{font:13px/1.5 var(--sans);font-style:italic;color:var(--muted);margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule-2)}
+:root[data-lang="zh"] .gc .disc{font-style:normal}
+a.gc-a:hover .gc-im{transform:translateY(-2px);border-color:var(--ink)}
+a.gc-a:hover .gc-ti .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--accent-ink)}
+a.gc-a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+@media (max-width:960px){.gx{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}}
+@media (max-width:600px){.gx{grid-template-columns:1fr;gap:36px}.gc-ti{font-size:21px}}
+
+/* preview that follows the cursor */
+.pv{position:fixed;z-index:20;left:0;top:0;width:360px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.pv.on{opacity:1;transform:none}
+.pv img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;box-shadow:0 20px 40px -20px rgba(29,28,26,.5);background:#fff}
+.pv .cap{display:inline-block;margin-top:6px;background:var(--ink);color:var(--paper);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px}
+.pv .pd{margin:6px 0 0;background:var(--paper);border:1px solid var(--rule);padding:6px 8px;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.pv .pd:empty{display:none}
+
+/* tags */
+.tag{display:inline-block;font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 7px;border-radius:2px;color:var(--ink-2);white-space:nowrap}
+.tag.soon{border-color:var(--accent);color:var(--accent)}
+.tag.tbc{background:#fff3cd;border-color:#d8b44a;color:#6b5210}
+
+/* courses */
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule);background:var(--card)}
+.tracks > div{padding:24px 26px}
+.tracks > div + div{border-left:1px solid var(--rule)}
+.tracks h3{margin:6px 0 10px}
+.tracks p{margin:0;color:var(--ink-2)}
+.lessons{list-style:none;margin:0;padding:0;counter-reset:l}
+.lessons li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:16px 0;border-top:1px solid var(--rule)}
+.lessons li:last-child{border-bottom:1px solid var(--rule)}
+.lessons li::before{counter-increment:l;content:"L" counter(l,decimal-leading-zero);font:12px var(--mono);color:var(--muted);padding-top:6px}
+.lessons b{font-family:var(--serif);font-weight:400;font-size:21px;display:block}
+.lessons span{color:var(--ink-2);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:3px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-2{background:transparent;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,44px)}
+.facts div{padding:10px 16px 10px 0;font-size:15px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.facts b{display:block;font:10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-bottom:2px}
+/* call block: ruled like the index controls, no dark band */
+.band{border-top:3px solid var(--ink);padding:clamp(32px,5vw,56px) 0;margin-top:clamp(28px,4vw,48px)}
+.band .grid{display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:0 var(--gutter)}
+.band p{color:var(--ink-2);max-width:34em}
+
+/* contact */
+.mail{font-family:var(--serif);font-size:clamp(24px,4.4vw,52px);line-height:1.1;text-decoration:none;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.mail:hover{border-color:var(--accent)}
+
+/* footer (RESKIN 2026-11-08): dark, mono line as on the home; --k* tokens only */
+.foot{margin-top:clamp(40px,6vw,64px);background:var(--k0);color:var(--kc);border-top:1px solid var(--krule)}
+.foot .wrap{max-width:none;padding:26px var(--kg) 34px}
+.foot .fr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding-bottom:16px;border-bottom:1px solid var(--krule)}
+.fmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--kch)}
+.fmark b{font-family:var(--kf-en);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.02em}
+.awm-f{width:28px;height:28px;color:var(--kch)}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.fnav a{font-family:var(--kf-en);font-stretch:75%;font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--kch);text-decoration:none}
+:root[data-lang="zh"] .fnav a{font-family:var(--kf-zh);font-stretch:100%;font-size:12.5px;letter-spacing:.06em}
+.foot p{margin:14px 0 0;max-width:none;font:10.5px/1.7 var(--kf-mono);color:var(--kc)}
+:root[data-lang="zh"] .foot p{font-family:var(--kf-zh);font-size:11.5px}
+.foot a{color:var(--kp)}
+.foot a:hover,.fmark:hover,.fnav a:hover{color:var(--kacc)}
+
+/* 2026-10-18 revamp: language link, AI-render tag, selected work, one-line footer */
+.gc-im,.fw-im{position:relative}
+.ai-tag{position:absolute;left:8px;bottom:8px;font:10px/1 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:rgba(251,250,247,.92);color:var(--ink-2);padding:4px 6px;border-radius:2px}
+.fw{padding:clamp(28px,4vw,44px) 0 clamp(8px,2vw,16px)}
+.fw-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.fw-list a{display:block;text-decoration:none;color:var(--ink)}
+.fw-im{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:var(--rule-2)}
+.fw-list li:first-child .fw-im{aspect-ratio:4/3}
+.fw-im img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.fw-list a:hover img{transform:scale(1.02)}
+.fw-no{display:block;font:11px var(--mono);color:var(--muted);margin-top:12px}
+.fw-ti{display:block;font:400 clamp(20px,2vw,26px)/1.2 var(--serif);margin-top:4px}
+.fw-sum{display:block;font:14.5px/1.55 var(--sans);color:var(--ink-2);margin-top:6px}
+.fw-meta{display:block;font:11px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.nf-links{margin-top:22px;font:15px/1.8 var(--sans)}
+@media (max-width:860px){.fw-list{grid-template-columns:1fr}}
+
+/* phone */
+@media (max-width:860px){
+  .head,.sec,.band .grid{grid-template-columns:1fr}
+  .label{margin-bottom:12px}
+  .intro{grid-template-columns:1fr;gap:24px;padding:28px 0 28px}
+  .sel{gap:8px;margin-bottom:30px}
+  .sel b{font-size:13px}.sel i{display:none}
+  .search{margin-left:0;width:100%}.search input{width:100%}.search kbd{display:none}
+  .ix td.ty,.ix td.pl,.ix td.go,.ix th.ty,.ix th.pl,.ix th.go{display:none}
+  .ix td{padding:11px 8px 11px 0}
+  .ix td.no{width:44px;font-size:10.5px}
+  .ix td.ti{font-size:19px}
+  .ix .alt{display:block;margin:2px 0 0;font-size:13px}
+  .ix .sub{display:block;font:12px/1.4 var(--sans);color:var(--muted);margin-top:3px}
+  .ix td.yr{width:auto;text-align:right}
+  .ix th.yr button{text-align:right;padding-right:0}
+  .ix .tag{margin:4px 0 0}
+  .pv{display:none}
+  .tracks{grid-template-columns:1fr}
+  .tracks > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .xp{grid-template-columns:96px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* RESKIN 2026-11-08: phone header as on the home (mark only, nav scrolls sideways) */
+@media (max-width:760px){
+  .top .tb{height:56px;padding:0 16px;gap:12px}
+  .mark b,.mark i{display:none}
+  .snav{flex:1;justify-content:flex-end;gap:11px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .snav::-webkit-scrollbar{display:none}
+  .snav a{font-size:11px;letter-spacing:.06em}
+  :root[data-lang="zh"] .snav a{font-size:12.5px;letter-spacing:.02em}
+  .snav a.lang{padding:3px 7px}
+  .foot .wrap{padding:22px 16px 30px}
+}
+@media (min-width:761px) and (max-width:1100px){.mark i{display:none}}
+
+/* RESKIN 2026-11-08: content pages only (tool pages keep their own look) */
+.aw-page h1,.aw-page h2{font-weight:700;letter-spacing:-.02em}
+.aw-page h3{font-weight:600}
+.aw-page ::selection{background:var(--acc);color:var(--ink)}
+.aw-page .btn{border-radius:2px}
+.aw-page .btn:hover{background:var(--acc);border-color:var(--ink);color:var(--ink)}
+
+/* Lab download page: HK BFA Check for Revit (draft 2026-12-13). sl-* lists as the other Lab tool pages; rv-* = this page. */
+.sl-list,.sl-credits{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:46em}
+.sl-list li,.sl-credits li{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.sl-list b,.sl-credits b{font:11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.sl-credits li{font-size:15px;padding:9px 0}
+.sl-credits a,.rv a:not(.rv-dl){color:var(--accent-ink)}
+.sl-disc{font-style:italic;color:var(--ink-2)}
+:root[data-lang="zh"] .sl-disc{font-style:normal}
+.rv{padding:clamp(20px,3vw,36px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.rv-get{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:24px}
+.rv-dl{display:inline-block;font:500 17px/1.3 var(--sans);padding:14px 22px;border-radius:3px;background:var(--ink);color:var(--paper);text-decoration:none}
+.rv-dl:hover{background:var(--accent-ink)}
+.rv-dl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rv-get p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);max-width:34em}
+.rv figure,.rv-fig{margin:0}
+.rv img,.rv-fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px}
+.rv figcaption,.rv-fig figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+.rv-fig+.rv-fig{margin-top:28px}
+.rv-steps{margin:0;padding:0 0 0 22px;max-width:44em;color:var(--ink-2)}
+.rv-steps li{padding:6px 0}
+.rv-steps code{font:14px var(--mono);overflow-wrap:anywhere}
+@media (max-width:620px){.sl-list li,.sl-credits li{grid-template-columns:1fr}}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+// Language (since 2026-10-18): one URL per language, English at /<page>/ and Chinese at /zh/<page>/.
+// The 中文 / EN button is a plain link. Old ?lang=zh|en links are sent to the matching page.
+(function(){
+  var root = document.documentElement, cur = root.getAttribute('data-lang'), alt = root.getAttribute('data-alt');
+  var q = (location.search.match(/[?&]lang=(zh|en)\b/) || [])[1];
+  if(q && q !== cur && alt){ try{ location.replace(new URL(alt, location.href).href + location.hash); return; }catch(e){} }
+  try{ localStorage.setItem('aw-lang', cur); }catch(e){}
+})();
+
+</script>
+</head>
+<body class="aw-tool">
+<header class="top">
+  <div class="tb">
+    <a class="mark" href="../../" aria-label="AW Design"><svg class="awm" xmlns="http://www.w3.org/2000/svg" focusable="false" viewBox="190 160 644 640" aria-hidden="true"> <g class="aw-grid" stroke="currentColor" stroke-opacity=".12" stroke-width="2" fill="none"> <path d="M212 200V824M352 160V864M512 140V884M667 160V864M812 200V824"/> <path d="M200 212H824M160 362H864M140 512H884M160 662H864M200 812H824"/> </g> <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="square"> <path d="M222 720 L352 300 L482 720" stroke-width="32"/> <path d="M274 560 H430" stroke-width="20"/> <path d="M532 300 L592 720 L667 450 L742 720 L802 300" stroke-width="32"/> </g> <path d="M200 744 H824" stroke="currentColor" stroke-width="10"/> <g stroke="currentColor" stroke-opacity=".4" stroke-width="3"><path d="M230 756l-18 18M270 756l-18 18M310 756l-18 18M350 756l-18 18M390 756l-18 18M430 756l-18 18M470 756l-18 18M510 756l-18 18M550 756l-18 18M590 756l-18 18M630 756l-18 18M670 756l-18 18M710 756l-18 18M750 756l-18 18M790 756l-18 18"/></g> <circle cx="667" cy="450" r="24" style="fill:var(--aw-accent,#E3342B)"/><circle cx="667" cy="450" r="42" fill="none" style="stroke:var(--aw-accent,#E3342B)" stroke-opacity=".45" stroke-width="4"/> </svg><b>AW DESIGN</b><i>AI × Architecture practice</i></a>
+    <nav class="snav" aria-label="Main"><a href="../../#services"><span class="en">Services</span></a><a href="../../work/"><span class="en">Work</span></a><a href="../../courses/"><span class="en">Courses</span></a><a href="../../journal/"><span class="en">Journal</span></a><a href="../../lab/" aria-current="page"><span class="en">Lab</span></a><a href="../../contact/"><span class="en">Contact</span></a><a class="lang" id="langBtn" href="../../zh/lab/hk-bfa-revit/" hreflang="zh-Hant-HK" lang="zh-Hant" data-to="zh">中文</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<header class="head">
+  <div class="label"><a href="../../lab/" style="text-decoration:none">02 / <span class="en">Lab</span></a></div>
+  <div>
+    <span class="kind"><span class="en">Revit add-in · Accessibility check · Hong Kong</span></span>
+    <h1><span class="en">HK BFA Check for Revit</span></h1>
+    <p class="lede en">A button inside Revit. Press it and it reads the doors, corridors and ramps in your model and sets them against Hong Kong's Building (Planning) Regulations. Click a result and Revit zooms to the element.</p>
+    
+    <div class="facts">
+      <div><b><span class="en">Checks</span></b><span class="en">Doors, corridors, ramps</span></div>
+      <div><b><span class="en">Needs</span></b><span class="en">Revit 2027 and the free pyRevit</span></div>
+      <div><b><span class="en">Version</span></b><span class="en">0.1 trial, December 2026</span></div>
+      <div><b><span class="en">Cost</span></b><span class="en">Free, no sign-in, works offline</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="rv" id="download" aria-label="Download">
+  <div class="rv-get">
+    <a class="rv-dl" href="../../../lab/hk-bfa-revit/HKBFA_v0.1.zip" download><span class="en">Download for Revit (zip, 49 KB)</span></a>
+    <p><span class="en">The install guide is inside the zip, and <a href="#install">below</a>. An early self-check, not proof of compliance.</span></p>
+  </div>
+  <figure><img src="../../../lab/hk-bfa-revit/img/results.webp" width="1920" height="1040" alt="Revit 2027 with the HK BFA Check results window open over a floor plan"><figcaption><span class="en">The button at the top left, and its results. The model is made up for testing.</span></figcaption></figure>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">What it does</span></div>
+  <div>
+    <ul class="sl-list">
+      <li><b><span class="en">Red</span></b><span class="en">Does not meet the figure it was checked against.</span></li>
+      <li><b><span class="en">Amber</span></b><span class="en">Check it yourself: the tool cannot measure it, or your answers leave it open.</span></li>
+      <li><b><span class="en">Green</span></b><span class="en">Meets the figures checked.</span></li>
+      <li><b><span class="en">Every row</span></b><span class="en">The required figure, the figure found, the clause number and the official wording.</span></li>
+      <li><b><span class="en">Export</span></b><span class="en">HTML or CSV.</span></li>
+    </ul>
+    <figure class="rv-fig" style="margin-top:28px"><img loading="lazy" src="../../../lab/hk-bfa-revit/img/row.webp" width="1920" height="1040" alt="Results list on the left, Revit zoomed to the selected door on the right"><figcaption><span class="en">Click a row: Revit selects the door and zooms in.</span></figcaption></figure>
+    <figure class="rv-fig"><img loading="lazy" src="../../../lab/hk-bfa-revit/img/plan.webp" width="1920" height="1040" alt="Floor plan in Revit with doors coloured red, amber and green"><figcaption><span class="en">Colour the active plan by result, then restore the colours.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Two questions first</span></div>
+  <div>
+    <p class="en">Does regulation 73 (elderly persons) apply to the building? Are the items on a regulated route? The tool cannot know, so it asks. Both start as "Not sure".</p>
+    
+    <ul class="sl-list">
+      <li><b><span class="en">Door, clear width</span></b><span class="en">800 mm in the Third Schedule. 850 mm where the Fourth Schedule applies, including the main entrance door of a residential unit.</span></li>
+      <li><b><span class="en">Corridor, clear width</span></b><span class="en">1,050 mm in the Third Schedule, 1,200 mm for an indoor route where the Fourth Schedule applies.</span></li>
+      <li><b><span class="en">Not law</span></b><span class="en">Figures from the Design Manual on Universal Accessibility 2026 that are not law are labelled, and never counted as a failure.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="label"><span class="en">Install</span></div>
+  <div>
+    <ol class="rv-steps en">
+      <li>Install the free <a href="https://github.com/pyrevitlabs/pyRevit/releases">pyRevit</a> if you do not have it. Tested with version 6.5.5.</li>
+      <li>Close Revit and unzip the download. Inside is a folder named <code>HKBFA.extension</code>.</li>
+      <li>Press Win + R, paste <code>%APPDATA%\pyRevit</code> and press Enter. If there is no <code>Extensions</code> folder, make one.</li>
+      <li>Put the whole <code>HKBFA.extension</code> folder inside <code>Extensions</code>.</li>
+      <li>Start Revit, open your model and press the new HK BFA tab, then BFA Check.</li>
+    </ol>
+    
+    <p><span class="en">To remove it, close Revit and delete the folder.</span></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Limits</span></div>
+  <div>
+    <ul class="sl-list">
+      <li><b><span class="en">Estimate</span></b><span class="en">Door clear width is the leaf width minus an assumed 75 mm. Change it to suit your frames, or better, use the door supplier's own figure.</span></li>
+      <li><b><span class="en">By hand</span></b><span class="en">Pairs, sliding and folding doors, bent or branching corridors, ramp landings, handrails, thresholds, door handles and anything in a linked model.</span></li>
+      <li><b><span class="en">Rooms</span></b><span class="en">Corridors are found from Rooms whose names contain a word such as corridor or 走廊. You can change the words.</span></li>
+      <li><b><span class="en">Tested</span></b><span class="en">Revit 2027 only. On a model made for testing, with 55 cases of which 14 were faulty, it caught all 14 and passed none by mistake. Real projects are more varied.</span></li>
+      <li><b><span class="en">Your model</span></b><span class="en">Checking only reads. Only the two colour buttons change the view, and Ctrl+Z undoes them. Nothing is sent anywhere.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label"><span class="en">Sources and credits</span></div>
+  <div>
+    <ul class="sl-credits">
+      <li><b><span class="en">Law</span></b><span class="en"><a href="https://www.elegislation.gov.hk/hk/cap123F!en">Building (Planning) Regulations, Cap. 123F</a>, regulations 72 and 73, Third and Fourth Schedules. Read on 13 December 2026. Check for later amendments.</span></li>
+      <li><b><span class="en">Manual</span></b><span class="en"><a href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/DMUA2026e.pdf">Design Manual on Universal Accessibility 2026</a>, Buildings Department.</span></li>
+      <li class="sl-disc"><b><span class="en">Disclaimer</span></b><span class="en">A free hobby tool by Anzon Wong, not affiliated with the Government, the Buildings Department, Autodesk or pyRevit. Anzon is not a registered authorized person in Hong Kong. Not legal or professional advice. Provided as is.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fr"><a class="fmark" href="../../" aria-label="AW Design"><svg class="awm awm-f" xmlns="http://www.w3.org/2000/svg" focusable="false" viewBox="190 160 644 640" aria-hidden="true"> <g class="aw-grid" stroke="currentColor" stroke-opacity=".12" stroke-width="2" fill="none"> <path d="M212 200V824M352 160V864M512 140V884M667 160V864M812 200V824"/> <path d="M200 212H824M160 362H864M140 512H884M160 662H864M200 812H824"/> </g> <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="square"> <path d="M222 720 L352 300 L482 720" stroke-width="32"/> <path d="M274 560 H430" stroke-width="20"/> <path d="M532 300 L592 720 L667 450 L742 720 L802 300" stroke-width="32"/> </g> <path d="M200 744 H824" stroke="currentColor" stroke-width="10"/> <g stroke="currentColor" stroke-opacity=".4" stroke-width="3"><path d="M230 756l-18 18M270 756l-18 18M310 756l-18 18M350 756l-18 18M390 756l-18 18M430 756l-18 18M470 756l-18 18M510 756l-18 18M550 756l-18 18M590 756l-18 18M630 756l-18 18M670 756l-18 18M710 756l-18 18M750 756l-18 18M790 756l-18 18"/></g> <circle cx="667" cy="450" r="24" style="fill:var(--aw-accent,#E3342B)"/><circle cx="667" cy="450" r="42" fill="none" style="stroke:var(--aw-accent,#E3342B)" stroke-opacity=".45" stroke-width="4"/> </svg><b>AW DESIGN</b></a><nav class="fnav" aria-label="Footer"><a href="../../work/"><span class="en">Work</span></a><a href="../../lab/"><span class="en">Lab</span></a><a href="../../courses/"><span class="en">Courses</span></a><a href="../../journal/"><span class="en">Journal</span></a><a href="../../about/"><span class="en">About</span></a><a href="../../contact/"><span class="en">Contact</span></a></nav></div>
+    <p><span class="en">© 2026 Anzon Wong · AW Design is my practice label, not a registered company · Lab tools are hobby projects, not professional advice</span> · <a href="mailto:anzon@anzonwong.com">anzon@anzonwong.com</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dad2ccbec8bd477e808500f82f77a580"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
