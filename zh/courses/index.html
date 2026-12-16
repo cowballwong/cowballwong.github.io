@@ -392,6 +392,7 @@ a.gc-a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .one li{padding:8px 0 8px 40px;border-bottom:1px solid var(--rule-2);position:relative;color:var(--ink-2);font-size:15px}
 .one li::before{counter-increment:l;content:"L" counter(l,decimal-leading-zero);position:absolute;left:0;top:11px;font:11px var(--mono);color:var(--muted)}
 .one b{font:400 17px var(--serif);color:var(--ink);margin-right:4px}
+.one.model li::before{content:attr(data-k);counter-increment:none}
 
 .pair{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,.91fr);gap:14px;margin:clamp(20px,3vw,28px) 0 0}
 .pair .shot{margin:0}
@@ -469,28 +470,26 @@ a.cover:hover .cap{color:var(--accent)}
       <dl>
         <div><dt><span class="zh">形式</span></dt><dd><span class="zh">一對一，Google Meet 網上授課，同時顯示英國及香港時間</span></dd></div>
         <div><dt><span class="zh">堂數</span></dt><dd><span class="zh">Class 0（第一堂，免費，60 分鐘）+ Class 1–5，每堂 1 小時</span></dd></div>
-        <div><dt><span class="zh">Class 0</span></dt><dd><span class="zh">免費諮詢：了解你的工作和需要，令 Class 1–5 切合你的情況。上完 Class 0 才可預約 Class 1–5。</span></dd></div>
+        <div><dt><span class="zh">Class 0</span></dt><dd><span class="zh">免費一對一諮詢，Google Meet：了解你的工作和需要，Class 2–5 據此為你度身設計。上完 Class 0 才可預約 Class 1–5。</span></dd></div>
         <div><dt><span class="zh">學費</span></dt><dd><span class="zh"><span class="nw">HK$2,400（香港）</span>/ <span class="nw">£250（英國）</span>，Class 1 後付款</span></dd></div>
         <div><dt><span class="zh">對象</span></dt><dd><span class="zh">任何人，毋須編程。事前不用安裝，Class 1 一同安裝</span></dd></div>
       </dl>
     </div>
-    <ol class="one">
-      <li><b><span class="zh">開機</span></b> <span class="zh">你自己的 AI 代理人，電腦及手機都用得；它會讀你的項目資料夾，刪除任何東西前先問你。</span></li>
-      <li><b><span class="zh">拆解原理</span></b> <span class="zh">教它按手冊做事：開好一個真項目，把你的手稿讀成設計表。</span></li>
-      <li><b><span class="zh">一齊改造</span></b> <span class="zh">一個助手起 SketchUp 模型，另一個負責檢查；你只需跟你的代理人說。</span></li>
-      <li><b><span class="zh">由讀到做</span></b> <span class="zh">多個助手同時出三張效果圖、Word 說明及網頁初稿，每份都經檢查。</span></li>
-      <li><b><span class="zh">獨一無二</span></b> <span class="zh">一頁項目網頁，你在手機批准後才正式發出。</span></li>
+    <ol class="one model">
+      <li data-k="C0"><b><span class="zh">Class 0 · 了解你</span></b> <span class="zh">免費，60 分鐘，一對一 Google Meet。了解你的工作和需要。</span></li>
+      <li data-k="C1"><b><span class="zh">Class 1 · 人人相同</span></b> <span class="zh">理論課：今天的 AI 如何運作、AI 代理人做得到和做不到甚麼、如何安全使用。課堂最後一同安裝你自己的 AI 代理人。</span></li>
+      <li data-k="C2–5"><b><span class="zh">Class 2–5 · 為你度身設計</span></b> <span class="zh">按 Class 0 了解到的內容為你設計，每個人都不同。</span></li>
     </ol>
     
-    <p class="small-note zh" lang="zh-Hant">兩個版本，五堂內容相同：<b>Hermes Agent</b> + Ollama，毋須 Claude 帳戶（香港、中國內地）· <b>Track B</b> Claude 應用程式，需 Claude Pro（英國）。未能決定？報名時選「未知」便可。</p>
+    <p class="small-note zh" lang="zh-Hant">代理人有兩個版本：<b>Hermes Agent</b> + Ollama，毋須 Claude 帳戶（香港、中國內地）· <b>Track B</b> Claude 應用程式，需 Claude Pro（英國）。未能決定？報名時選「未知」便可。</p>
     <div class="pair">
       <figure class="shot">
         <img src="../../courses/img/l3.jpg" width="1400" height="844" alt="Eleven pencil sketches of a fictional chalet: plans, elevations, sections and perspectives" loading="lazy">
-        <figcaption><span class="zh">L03 · 你的資料：虛構山屋的十一張手稿。</span></figcaption>
+        <figcaption><span class="zh">度身課堂例子：虛構山屋的十一張手稿。</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="../../courses/img/l5.jpg" width="1168" height="1280" alt="Two phones showing the fictional chalet design site the student's agent published, one with an AI render open" loading="lazy">
-        <figcaption><span class="zh">L05 · 據此做成的網頁。</span></figcaption>
+        <figcaption><span class="zh">例子：據此做成的網頁。</span></figcaption>
       </figure>
     </div>
     <p class="tp-cta"><a class="btn portal" href="https://anzonwong.com/teaching-booking/" rel="noopener">學生 Portal · 報名 / Student portal</a></p>
@@ -542,7 +541,7 @@ a.cover:hover .cap{color:var(--accent)}
 </div>
 
 <!-- Course facts for search engines (2026-10-18). Keep in step with the fee and length lines above. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://anzonwong.com/courses/#basic","name":"Your own AI agent (Basic)","alternateName":"你的私人 AI 代理人（基礎班）","description":"One-to-one online lessons, no coding: you leave with an AI agent of your own that knows your work. Class 0 (first lesson, free, 60 minutes) and Classes 1 to 5, 1 hour each.","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"isAccessibleForFree":false,"offers":[{"@type":"Offer","category":"Paid","price":2400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":250,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6H","instructor":{"@id":"https://anzonwong.com/#person"}}},{"@type":"Course","@id":"https://anzonwong.com/courses/#advanced","name":"Your AI company, from DPR to GBP (Advanced, building industry)","alternateName":"你的 AI 公司：由發展潛力報告到入則（進階班，建築行業）","description":"Set up your own AI company (Hermes, Kimi, Revit) and take one project from a Development Potential Report to general building plans. 3 lessons of 2 hours, Saturdays from 24 October 2026. For the building industry, after the basic class (exemption on application).","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"coursePrerequisites":"The basic class, or an exemption on application","offers":[{"@type":"Offer","category":"Paid","price":3400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":350,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2026-10-24","instructor":{"@id":"https://anzonwong.com/#person"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://anzonwong.com/courses/#basic","name":"Your own AI agent (Basic)","alternateName":"你的私人 AI 代理人（基礎班）","description":"One-to-one online lessons, no coding: you leave with an AI agent of your own that knows your work. Class 0 (first lesson, free, 60 minutes) learns your job and needs. Class 1, the same for everyone, covers how today's AI works, what an AI agent can and cannot do and safe use, and ends with installing your own agent. Classes 2 to 5, 1 hour each, are tailored to you from Class 0.","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"isAccessibleForFree":false,"offers":[{"@type":"Offer","category":"Paid","price":2400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":250,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6H","instructor":{"@id":"https://anzonwong.com/#person"}}},{"@type":"Course","@id":"https://anzonwong.com/courses/#advanced","name":"Your AI company, from DPR to GBP (Advanced, building industry)","alternateName":"你的 AI 公司：由發展潛力報告到入則（進階班，建築行業）","description":"Set up your own AI company (Hermes, Kimi, Revit) and take one project from a Development Potential Report to general building plans. 3 lessons of 2 hours, Saturdays from 24 October 2026. For the building industry, after the basic class (exemption on application).","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"coursePrerequisites":"The basic class, or an exemption on application","offers":[{"@type":"Offer","category":"Paid","price":3400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":350,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2026-10-24","instructor":{"@id":"https://anzonwong.com/#person"}}}]}</script>
 
 </main>
 <footer class="foot">

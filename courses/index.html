@@ -392,6 +392,7 @@ a.gc-a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .one li{padding:8px 0 8px 40px;border-bottom:1px solid var(--rule-2);position:relative;color:var(--ink-2);font-size:15px}
 .one li::before{counter-increment:l;content:"L" counter(l,decimal-leading-zero);position:absolute;left:0;top:11px;font:11px var(--mono);color:var(--muted)}
 .one b{font:400 17px var(--serif);color:var(--ink);margin-right:4px}
+.one.model li::before{content:attr(data-k);counter-increment:none}
 
 .pair{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,.91fr);gap:14px;margin:clamp(20px,3vw,28px) 0 0}
 .pair .shot{margin:0}
@@ -464,33 +465,31 @@ a.cover:hover .cap{color:var(--accent)}
 
   <section class="tp" id="basic" role="tabpanel" aria-labelledby="tab-basic">
     <div class="sumcard">
-      <span class="kind"><span class="en">Class 1 · Basic</span></span>
+      <span class="kind"><span class="en">Step 1 · Basic</span></span>
       <h2><span class="en">Your own AI agent</span></h2>
       <dl>
         <div><dt><span class="en">Format</span></dt><dd><span class="en">One to one on Google Meet, times shown in UK and HK time</span></dd></div>
         <div><dt><span class="en">Length</span></dt><dd><span class="en">Class 0 (first lesson, free, 60 minutes) + Classes 1–5, 1 hour each</span></dd></div>
-        <div><dt><span class="en">Class 0</span></dt><dd><span class="en">A free consultation: I get to know your work and what you need, so Classes 1–5 fit you. Classes 1–5 are booked after Class 0.</span></dd></div>
+        <div><dt><span class="en">Class 0</span></dt><dd><span class="en">A free one-to-one consultation on Google Meet: I learn your job and what you need, and Classes 2–5 are built from it. Classes 1–5 are booked after Class 0.</span></dd></div>
         <div><dt><span class="en">Fee</span></dt><dd><span class="en">HK$2,400 (HK) / £250 (UK), paid after Class 1</span></dd></div>
         <div><dt><span class="en">For</span></dt><dd><span class="en">Anyone, no coding. Nothing to install first: we do it together in Class 1</span></dd></div>
       </dl>
     </div>
-    <ol class="one">
-      <li><b><span class="en">Boot it up</span></b> <span class="en">Your own agent on your PC and phone. It reads your project folder and asks before deleting anything.</span></li>
-      <li><b><span class="en">Anatomy</span></b> <span class="en">Teach it to follow a handbook: it opens a real project and reads your hand sketches into a design brief.</span></li>
-      <li><b><span class="en">Rebuild it</span></b> <span class="en">One helper builds the SketchUp model, a second one checks it. You only talk to your agent.</span></li>
-      <li><b><span class="en">From reading to doing</span></b> <span class="en">Helpers make three renders, a Word write-up and a first draft of a web page, each one checked.</span></li>
-      <li><b><span class="en">One of a kind</span></b> <span class="en">A one-page project website that goes out only after you approve it on your phone.</span></li>
+    <ol class="one model">
+      <li data-k="C0"><b><span class="en">Class 0 · Getting to know you</span></b> <span class="en">Free, 60 minutes, one to one on Google Meet. I learn your job and what you need.</span></li>
+      <li data-k="C1"><b><span class="en">Class 1 · The same for everyone</span></b> <span class="en">A theory lesson: how today's AI works, what an AI agent can and cannot do, and how to use it safely. At the end we install your own AI agent together.</span></li>
+      <li data-k="C2–5"><b><span class="en">Classes 2–5 · Tailored to you</span></b> <span class="en">Built from what we learn in Class 0, so everyone's are different.</span></li>
     </ol>
-    <p class="small-note en">Two versions, same five lessons: <b>Hermes Agent</b> + Ollama, no Claude account (Hong Kong, mainland China) · <b>Track B</b> Claude app with Claude Pro (UK). Not sure? Choose "not sure" when you book.</p>
+    <p class="small-note en">Two versions of the agent: <b>Hermes Agent</b> + Ollama, no Claude account (Hong Kong, mainland China) · <b>Track B</b> Claude app with Claude Pro (UK). Not sure? Choose "not sure" when you book.</p>
     
     <div class="pair">
       <figure class="shot">
         <img src="img/l3.jpg" width="1400" height="844" alt="Eleven pencil sketches of a fictional chalet: plans, elevations, sections and perspectives" loading="lazy">
-        <figcaption><span class="en">L03 · Your material: eleven hand sketches of a fictional chalet.</span></figcaption>
+        <figcaption><span class="en">Example of a tailored class: eleven hand sketches of a fictional chalet.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="img/l5.jpg" width="1168" height="1280" alt="Two phones showing the fictional chalet design site the student's agent published, one with an AI render open" loading="lazy">
-        <figcaption><span class="en">L05 · The site the agent made from them.</span></figcaption>
+        <figcaption><span class="en">Example: the site the agent made from them.</span></figcaption>
       </figure>
     </div>
     <p class="tp-cta"><a class="btn portal" href="https://anzonwong.com/teaching-booking/" rel="noopener">學生 Portal · 報名 / Student portal</a></p>
@@ -498,7 +497,7 @@ a.cover:hover .cap{color:var(--accent)}
 
   <section class="tp soon" id="advanced" role="tabpanel" aria-labelledby="tab-advanced">
     <div class="sumcard">
-      <span class="kind"><span class="en">Class 2 · Advanced, building industry</span></span>
+      <span class="kind"><span class="en">Step 2 · Advanced, building industry</span></span>
       <h2><span class="en">Your AI company, from DPR to GBP</span></h2>
       <p class="badgeline"><span class="badge"><span class="en">Enrolling · from Sat 24 Oct, Saturdays</span></span></p>
       <dl>
@@ -542,7 +541,7 @@ a.cover:hover .cap{color:var(--accent)}
 </div>
 
 <!-- Course facts for search engines (2026-10-18). Keep in step with the fee and length lines above. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://anzonwong.com/courses/#basic","name":"Your own AI agent (Basic)","alternateName":"你的私人 AI 代理人（基礎班）","description":"One-to-one online lessons, no coding: you leave with an AI agent of your own that knows your work. Class 0 (first lesson, free, 60 minutes) and Classes 1 to 5, 1 hour each.","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"isAccessibleForFree":false,"offers":[{"@type":"Offer","category":"Paid","price":2400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":250,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6H","instructor":{"@id":"https://anzonwong.com/#person"}}},{"@type":"Course","@id":"https://anzonwong.com/courses/#advanced","name":"Your AI company, from DPR to GBP (Advanced, building industry)","alternateName":"你的 AI 公司：由發展潛力報告到入則（進階班，建築行業）","description":"Set up your own AI company (Hermes, Kimi, Revit) and take one project from a Development Potential Report to general building plans. 3 lessons of 2 hours, Saturdays from 24 October 2026. For the building industry, after the basic class (exemption on application).","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"coursePrerequisites":"The basic class, or an exemption on application","offers":[{"@type":"Offer","category":"Paid","price":3400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":350,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2026-10-24","instructor":{"@id":"https://anzonwong.com/#person"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://anzonwong.com/courses/#basic","name":"Your own AI agent (Basic)","alternateName":"你的私人 AI 代理人（基礎班）","description":"One-to-one online lessons, no coding: you leave with an AI agent of your own that knows your work. Class 0 (first lesson, free, 60 minutes) learns your job and needs. Class 1, the same for everyone, covers how today's AI works, what an AI agent can and cannot do and safe use, and ends with installing your own agent. Classes 2 to 5, 1 hour each, are tailored to you from Class 0.","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"isAccessibleForFree":false,"offers":[{"@type":"Offer","category":"Paid","price":2400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":250,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6H","instructor":{"@id":"https://anzonwong.com/#person"}}},{"@type":"Course","@id":"https://anzonwong.com/courses/#advanced","name":"Your AI company, from DPR to GBP (Advanced, building industry)","alternateName":"你的 AI 公司：由發展潛力報告到入則（進階班，建築行業）","description":"Set up your own AI company (Hermes, Kimi, Revit) and take one project from a Development Potential Report to general building plans. 3 lessons of 2 hours, Saturdays from 24 October 2026. For the building industry, after the basic class (exemption on application).","provider":{"@id":"https://anzonwong.com/#person"},"inLanguage":["yue","zh-Hant","en"],"coursePrerequisites":"The basic class, or an exemption on application","offers":[{"@type":"Offer","category":"Paid","price":3400,"priceCurrency":"HKD"},{"@type":"Offer","category":"Paid","price":350,"priceCurrency":"GBP"}],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2026-10-24","instructor":{"@id":"https://anzonwong.com/#person"}}}]}</script>
 
 </main>
 <footer class="foot">
