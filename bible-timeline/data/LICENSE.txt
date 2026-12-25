@@ -1,0 +1,5 @@
+data/timeline.json, data/people.json, data/books.json: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Adapted from Theographic Bible Metadata by Robert Rouse (CC BY-SA 4.0) with name mapping from STEPBible TIPNR (CC BY 4.0).
+Changes: Chinese titles and names checked against the 1919 Chinese Union Version; some years corrected to Floyd Nolen Jones; events added; order within a year adjusted.
+data/text/: the 1919 Chinese Union Version text is public domain, but these files come from the zh.wikisource.org transcription (CC BY-SA 4.0), so reuse data/text/ under CC BY-SA 4.0. A few obvious transcription typos were corrected.
+In short: everything under data/ may be reused under CC BY-SA 4.0 with attribution.

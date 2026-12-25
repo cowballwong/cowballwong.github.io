@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070a">
+<title>聖經時間軸（初稿）</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="description" content="一條條光線排出聖經的年代：事件、經文與人物家譜，可點選閱讀 1919 年和合本。初稿，年份依傳統年表（Ussher／Jones）。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="聖經時間軸（初稿）">
+<meta property="og:description" content="一條條光線排出聖經的年代：事件、經文與人物家譜，可點選閱讀 1919 年和合本。初稿，年份依傳統年表（Ussher／Jones）。">
+<meta property="og:url" content="https://anzonwong.com/bible-timeline/">
+<meta property="og:image" content="https://anzonwong.com/bible-timeline/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="聖經時間軸：發光的時間線">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bt-serif-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div id="app">
+  <header class="top glass">
+    <h1>聖經時間軸 <span class="draft">初稿</span></h1>
+    <button id="btn-assume" class="pill-btn" aria-haspopup="dialog">初稿假設</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="cv" aria-label="時間軸圖表"></canvas>
+
+    <!-- caption under the threads (timeline + families) -->
+    <section id="caption" class="caption" aria-live="polite">
+      <div id="cap-era" class="cap-era"></div>
+      <h2 id="cap-title" class="cap-title" tabindex="0"></h2>
+      <div id="cap-sub" class="cap-sub"></div>
+      <div id="cap-refs" class="cap-refs"></div>
+      <div id="cap-hint" class="cap-hint">拖動移動　·　點光點選經文　·　再點一下閱讀</div>
+    </section>
+
+    <div id="legend" class="legend"></div>
+    <section id="undated" class="undated" hidden></section>
+  </main>
+
+  <div class="controls">
+    <div class="glass seg">
+      <button id="btn-prev" aria-label="上一段">‹ 上一段</button>
+      <button id="btn-next" aria-label="下一段">下一段 ›</button>
+    </div>
+    <button id="btn-read" class="read-btn" aria-label="閱讀經文">閱讀</button>
+    <div class="glass seg">
+      <button id="btn-out" aria-label="縮小（顯示更多年份）">−</button>
+      <button id="btn-in" aria-label="放大（顯示較少年份）">＋</button>
+      <button id="btn-fit" aria-label="顯示全部">全部</button>
+    </div>
+  </div>
+
+  <nav class="tabs glass" role="tablist">
+    <button role="tab" data-view="timeline" class="on">時間軸</button>
+    <button role="tab" data-view="sync">同期</button>
+    <button role="tab" data-view="books">按書卷</button>
+    <button role="tab" data-view="families">家譜</button>
+    <button role="tab" data-view="undated">年代不詳</button>
+    <button id="btn-search" aria-label="搜尋">搜尋</button>
+  </nav>
+
+  <footer class="foot">
+    本站資料（年表、人物及經文檔案）以 CC BY-SA 4.0 分享：年表由 Theographic（CC BY-SA 4.0）改編，人名對應用 STEPBible TIPNR（CC BY 4.0）；和合本經文（1919）屬公有領域，所用的維基文庫轉錄本為 CC BY-SA 4.0。
+    <button id="btn-credits" class="linkish">完整署名</button> · <a href="licence.html">授權與署名</a> · 初稿，可能有錯
+  </footer>
+</div>
+
+<!-- reader / person panel -->
+<aside id="panel" class="panel" hidden aria-live="polite">
+  <div class="grab" aria-hidden="true"></div>
+  <button id="panel-close" class="close" aria-label="關閉">✕</button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="toast" class="toast" hidden role="status"></div>
+
+<!-- search -->
+<div id="search" class="sheet" hidden role="dialog" aria-label="搜尋">
+  <div class="sheet-head">
+    <input id="q" type="search" placeholder="經文（創 12、太 5:3）、人名、事件…" autocomplete="off">
+    <button id="search-close" class="linkish">取消</button>
+  </div>
+  <div id="results" class="results"></div>
+</div>
+
+<!-- assumptions / credits -->
+<div id="modal" class="modal" hidden role="dialog">
+  <div class="modal-card">
+    <button id="modal-close" class="close" aria-label="關閉">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
